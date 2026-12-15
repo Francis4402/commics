@@ -3,4 +3,4 @@ Disallow: /proxy/
 Disallow: /read
 Allow: /
 
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://hcomix.cc/sitemap.xml

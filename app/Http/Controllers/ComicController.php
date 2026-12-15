@@ -437,4 +437,64 @@ class ComicController extends Controller
             return response('', 502);
         }
     }
+
+    /**
+     * Generate XML sitemap for search engines.
+     */
+    public function sitemap()
+    {
+        $baseUrl = rtrim(config('app.url', 'https://hcomix.cc'), '/');
+
+        $xml = Cache::remember('comic_sitemap_xml_v2', 3600, function () use ($baseUrl) {
+            $urls = [
+                [
+                    'loc' => $baseUrl . '/',
+                    'changefreq' => 'hourly',
+                    'priority' => '1.0',
+                ],
+            ];
+
+            $seen = [$baseUrl . '/' => true];
+
+            try {
+                $sources = config('comic.sources', [$this->scraper->getDefaultSourceUrl()]);
+                $data = $this->scraper->scrapeMultipleCatalogs($sources, 1, null, null);
+
+                foreach (($data['comics'] ?? []) as $comic) {
+                    $slug = $comic['slug'] ?? \Illuminate\Support\Str::slug($comic['title'] ?? '');
+                    if ($slug === '') {
+                        continue;
+                    }
+                    $loc = $baseUrl . '/comic/' . urlencode($slug);
+                    if (isset($seen[$loc])) {
+                        continue;
+                    }
+                    $seen[$loc] = true;
+                    $urls[] = [
+                        'loc' => $loc,
+                        'changefreq' => 'daily',
+                        'priority' => '0.8',
+                    ];
+                }
+            } catch (\Throwable $e) {
+                Log::warning('Sitemap scrape failed: ' . $e->getMessage());
+            }
+
+            $lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
+            foreach ($urls as $item) {
+                $lines[] = '  <url>';
+                $lines[] = '    <loc>' . htmlspecialchars($item['loc'], ENT_XML1, 'UTF-8') . '</loc>';
+                $lines[] = '    <changefreq>' . $item['changefreq'] . '</changefreq>';
+                $lines[] = '    <priority>' . $item['priority'] . '</priority>';
+                $lines[] = '  </url>';
+            }
+            $lines[] = '</urlset>';
+
+            return implode("\n", $lines);
+        });
+
+        return response($xml, 200)
+            ->header('Content-Type', 'application/xml; charset=utf-8')
+            ->header('Cache-Control', 'public, max-age=3600');
+    }
 }
