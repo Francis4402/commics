@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Read ' . ($comic['title'] ?? 'Comic Details') . ' Online Free - Manhwa 18+ & Hentai Comics | ' . config('app.name', 'DarkComic'))
+@section('title', 'Read ' . ($comic['title'] ?? 'Comic Details') . ' Online Free - Manhwa 18+ and Hentai Comics | ' . config('app.name', 'DarkComic'))
 @section('meta_description', \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($comic['description'] ?? 'Read ' . ($comic['title'] ?? 'this comic') . ' manhwa 18+, adult manga, and colored webtoon chapters online free in English.'))), 160, ''))
 @section('meta_keywords', implode(', ', array_filter(array_merge([
     'read ' . ($comic['title'] ?? 'comic') . ' online free',

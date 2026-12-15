@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', (($paginator->currentPage() ?? 1) > 1 ? 'Read Hentai Comics & Manhwa 18+ - Page ' . $paginator->currentPage() . ' | ' : 'Read Hentai Comics, Manhwa 18+ & Adult Manga Online Free | ') . config('app.name', 'DarkComic'))
+@section('title', (($paginator->currentPage() ?? 1) > 1 ? 'Read Hentai Comics, Manhwa 18+ - Page ' . $paginator->currentPage() . ' | ' : 'Read Hentai Comics, Manhwa 18+ and Adult Manga Online Free | ') . config('app.name', 'DarkComic'))
 @section('meta_description', !empty($search) ? 'Search results for "' . $search . '" — read hentai comics, manhwa 18+, adult manga, and colored webtoons online free on ' . config('app.name', 'DarkComic') . '.' : 'Read free hentai comics, uncensored manhwa 18+, adult manga, doujinshi, and colored webtoons online in English. No sign-up, fast OLED dark-mode reader.')
 @section('meta_keywords', 'read hentai comics online, manhwa 18+, free hentai manga, uncensored manhwa, colored hentai webtoons, adult manga reader, doujinshi online, porn comics, manhwa18, manga18fx, asura scans, myhentaicomics, hdporncomics, free english chapters')
 @section('meta_robots', ($robotsNoIndex ?? false) ? 'noindex,follow' : 'index,follow')

@@ -5,13 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @php
         $siteName = config('app.name', 'DarkComic');
-        $seoTitle = trim($__env->yieldContent('title', $siteName . ' - Read Hentai Comics, Manhwa 18+ & Adult Manga Online'));
+        $siteBaseUrl = rtrim(config('app.url', url('/')), '/');
+        $seoTitle = trim($__env->yieldContent('title', $siteName . ' - Read Hentai Comics, Manhwa 18+ and Adult Manga Online'));
         $seoDescription = trim($__env->yieldContent('meta_description', 'Read free hentai comics, uncensored manhwa 18+, adult manga, doujinshi, and colored webtoons online in English with a fast OLED dark-mode reader.'));
         $seoKeywords = trim($__env->yieldContent('meta_keywords', 'hentai comics, read hentai manga online, manhwa 18+, adult manhwa, uncensored manhwa, colored hentai webtoons, doujinshi reader, hentai webtoon, free manga18, porn comics, 18+ comics online, english translation, dark mode comic reader'));
         $seoRobots = trim($__env->yieldContent('meta_robots', 'index,follow'));
         $seoCanonical = trim($__env->yieldContent('canonical', url()->current()));
         $seoImage = trim($__env->yieldContent('meta_image', asset('favicon.ico')));
         $seoType = trim($__env->yieldContent('meta_type', 'website'));
+        $websiteSchema = [
+            "\x40context" => 'https://schema.org',
+            "\x40type" => 'WebSite',
+            'name' => $siteName,
+            'url' => $siteBaseUrl . '/',
+            'potentialAction' => [
+                "\x40type" => 'SearchAction',
+                'target' => $siteBaseUrl . '/?s={search_term_string}',
+                'query-input' => 'required name=search_term_string',
+            ],
+        ];
     @endphp
     <title>{{ $seoTitle }}</title>
     <meta name="description" content="{{ $seoDescription }}">
@@ -29,17 +41,7 @@
     <meta name="twitter:description" content="{{ $seoDescription }}">
     <meta name="twitter:image" content="{{ $seoImage }}">
     <script type="application/ld+json">
-    {!! json_encode([
-        '@context' => 'https://schema.org',
-        '@type' => 'WebSite',
-        'name' => $siteName,
-        'url' => url('/'),
-        'potentialAction' => [
-            '@type' => 'SearchAction',
-            'target' => route('comic.index') . '?s={search_term_string}',
-            'query-input' => 'required name=search_term_string',
-        ],
-    ], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}
+    {!! json_encode($websiteSchema, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}
     </script>
     @stack('head')
     <!-- Tailwind CSS CDN -->
