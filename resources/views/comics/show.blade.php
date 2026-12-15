@@ -1,7 +1,15 @@
 @extends('layouts.app')
 
-@section('title', ($comic['title'] ?? 'Comic Details') . ' - ' . config('app.name', 'DarkComic'))
-@section('meta_description', \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($comic['description'] ?? 'Read ' . ($comic['title'] ?? 'this comic') . ' with chapter list and details.'))), 160, ''))
+@section('title', 'Read ' . ($comic['title'] ?? 'Comic Details') . ' Online Free - Manhwa 18+ & Hentai Comics | ' . config('app.name', 'DarkComic'))
+@section('meta_description', \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($comic['description'] ?? 'Read ' . ($comic['title'] ?? 'this comic') . ' manhwa 18+, adult manga, and colored webtoon chapters online free in English.'))), 160, ''))
+@section('meta_keywords', implode(', ', array_filter(array_merge([
+    'read ' . ($comic['title'] ?? 'comic') . ' online free',
+    ($comic['title'] ?? 'comic') . ' manhwa 18+',
+    ($comic['title'] ?? 'comic') . ' hentai manga',
+    ($comic['title'] ?? 'comic') . ' english chapters',
+    'uncensored manhwa',
+    'colored webtoon',
+], $comic['genres'] ?? []))))
 @section('canonical', route('comic.show', ['slug' => $comic['slug'] ?? \Illuminate\Support\Str::slug($comic['title'] ?? 'comic')]))
 @section('meta_robots', request()->has('refresh') ? 'noindex,follow' : 'index,follow')
 @section('meta_type', 'article')

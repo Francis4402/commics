@@ -1,7 +1,8 @@
 @extends('layouts.app')
 
-@section('title', (($paginator->currentPage() ?? 1) > 1 ? 'Comics - Page ' . $paginator->currentPage() . ' - ' : 'Comics Reader - ') . config('app.name', 'DarkComic'))
-@section('meta_description', !empty($search) ? 'Search results for "' . $search . '" on ' . config('app.name', 'DarkComic') . '.' : 'Browse and read comics from multiple sources in a fast, dark-themed reader.')
+@section('title', (($paginator->currentPage() ?? 1) > 1 ? 'Read Hentai Comics & Manhwa 18+ - Page ' . $paginator->currentPage() . ' | ' : 'Read Hentai Comics, Manhwa 18+ & Adult Manga Online Free | ') . config('app.name', 'DarkComic'))
+@section('meta_description', !empty($search) ? 'Search results for "' . $search . '" — read hentai comics, manhwa 18+, adult manga, and colored webtoons online free on ' . config('app.name', 'DarkComic') . '.' : 'Read free hentai comics, uncensored manhwa 18+, adult manga, doujinshi, and colored webtoons online in English. No sign-up, fast OLED dark-mode reader.')
+@section('meta_keywords', 'read hentai comics online, manhwa 18+, free hentai manga, uncensored manhwa, colored hentai webtoons, adult manga reader, doujinshi online, porn comics, manhwa18, manga18fx, asura scans, myhentaicomics, hdporncomics, free english chapters')
 @section('meta_robots', ($robotsNoIndex ?? false) ? 'noindex,follow' : 'index,follow')
 @section('canonical', route('comic.index'))
 
@@ -10,9 +11,10 @@
 {!! json_encode([
     '@context' => 'https://schema.org',
     '@type' => 'CollectionPage',
-    'name' => config('app.name', 'DarkComic') . ' Comics',
+    'name' => config('app.name', 'DarkComic') . ' - Hentai Comics, Manhwa 18+ & Adult Manga Reader',
     'url' => route('comic.index'),
-    'description' => 'Browse and read comics from multiple sources.',
+    'description' => 'Read free hentai comics, uncensored manhwa 18+, adult manga, doujinshi, and colored webtoons online in English.',
+    'keywords' => 'hentai comics, manhwa 18+, adult manga, uncensored webtoons, doujinshi, free comic reader',
 ], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}
 </script>
 @endpush
