@@ -1,6 +1,40 @@
 @extends('layouts.app')
 
-@section('title', ($comic['title'] ?? 'Comic Details') . ' - DarkComic')
+@section('title', ($comic['title'] ?? 'Comic Details') . ' - ' . config('app.name', 'DarkComic'))
+@section('meta_description', \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($comic['description'] ?? 'Read ' . ($comic['title'] ?? 'this comic') . ' with chapter list and details.'))), 160, ''))
+@section('canonical', route('comic.show', ['slug' => $comic['slug'] ?? \Illuminate\Support\Str::slug($comic['title'] ?? 'comic')]))
+@section('meta_robots', request()->has('refresh') ? 'noindex,follow' : 'index,follow')
+@section('meta_type', 'article')
+@section('meta_image', ($comic['cover'] ?? '') ? (config('comic.proxy_images') && !str_starts_with($comic['cover'], 'data:') ? route('comic.proxy', ['url' => $comic['cover'], 'referer' => $comic['url'] ?? '']) : $comic['cover']) : asset('favicon.ico'))
+
+@push('head')
+@php
+    $seoComicUrl = route('comic.show', ['slug' => $comic['slug'] ?? \Illuminate\Support\Str::slug($comic['title'] ?? 'comic')]);
+    $seoComicImage = ($comic['cover'] ?? '') ? (config('comic.proxy_images') && !str_starts_with($comic['cover'], 'data:') ? route('comic.proxy', ['url' => $comic['cover'], 'referer' => $comic['url'] ?? '']) : $comic['cover']) : null;
+@endphp
+<script type="application/ld+json">
+{!! json_encode(array_filter([
+    '@context' => 'https://schema.org',
+    '@type' => 'Book',
+    'name' => $comic['title'] ?? 'Comic',
+    'url' => $seoComicUrl,
+    'description' => \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($comic['description'] ?? ''))), 300, ''),
+    'image' => $seoComicImage,
+    'author' => !empty($comic['author']) ? ['@type' => 'Person', 'name' => $comic['author']] : null,
+    'genre' => $comic['genres'] ?? [],
+]), JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}
+</script>
+<script type="application/ld+json">
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'BreadcrumbList',
+    'itemListElement' => [
+        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('comic.index')],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => $comic['title'] ?? 'Comic', 'item' => $seoComicUrl],
+    ],
+], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}
+</script>
+@endpush
 
 @section('content')
 <div class="relative">

@@ -35,6 +35,11 @@ class ComicController extends Controller
             Cache::flush();
         }
 
+        // Utility/duplicate query variants should not be indexed
+        $robotsNoIndex = $request->has('refresh') || $request->has('source') || !empty($search) || $page > 1
+            || (!empty($filterHost) && $filterHost !== 'all')
+            || (strtolower((string) $request->query('category', 'All')) !== 'all');
+
         // If a single custom source was explicitly passed in query
         if (!empty($customSource) && !in_array($customSource, $sources)) {
             try {
@@ -78,6 +83,7 @@ class ComicController extends Controller
                         ]
                     ],
                     'search' => $search,
+                    'robotsNoIndex' => true,
                 ]);
             } catch (\Exception $e) {
                 return view('comics.index', [
@@ -93,6 +99,7 @@ class ComicController extends Controller
                     'sourceStats' => [],
                     'search' => $search,
                     'error' => $e->getMessage(),
+                    'robotsNoIndex' => true,
                 ]);
             }
         }
@@ -160,6 +167,7 @@ class ComicController extends Controller
             'sourceStats' => $result['source_stats'] ?? [],
             'search' => $search,
             'errors' => $result['errors'] ?? [],
+            'robotsNoIndex' => $robotsNoIndex,
         ]);
     }
 

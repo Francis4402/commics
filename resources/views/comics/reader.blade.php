@@ -1,9 +1,40 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>{{ $chapter['title'] ?? 'Reading Chapter' }} - DarkComic Reader</title>
+    @php
+        $siteName = config('app.name', 'DarkComic');
+        $readerTitle = ($chapter['comic_title'] ?? 'Comic') . ' - ' . ($chapter['title'] ?? 'Chapter') . ' - ' . $siteName . ' Reader';
+        $readerDescription = 'Read ' . ($chapter['comic_title'] ?? 'this comic') . ' ' . ($chapter['title'] ?? 'chapter') . ' online on ' . $siteName . '.';
+        $readerCanonical = (!empty($comicSlug) && !empty($chapter['slug'])) ? route('comic.read', ['comicSlug' => $comicSlug, 'chapterSlug' => $chapter['slug']]) : url()->current();
+        $readerRobots = 'noindex,follow';
+    @endphp
+    <title>{{ $readerTitle }}</title>
+    <meta name="description" content="{{ $readerDescription }}">
+    <meta name="robots" content="{{ $readerRobots }}">
+    <link rel="canonical" href="{{ $readerCanonical }}">
+    <meta property="og:site_name" content="{{ $siteName }}">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="{{ $readerTitle }}">
+    <meta property="og:description" content="{{ $readerDescription }}">
+    <meta property="og:url" content="{{ $readerCanonical }}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ $readerTitle }}">
+    <meta name="twitter:description" content="{{ $readerDescription }}">
+    @if(!empty($comicSlug))
+    <script type="application/ld+json">
+    {!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => array_values(array_filter([
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('comic.index')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => $chapter['comic_title'] ?? 'Comic', 'item' => route('comic.show', ['slug' => $comicSlug])],
+            ['@type' => 'ListItem', 'position' => 3, 'name' => $chapter['title'] ?? 'Chapter', 'item' => $readerCanonical],
+        ])),
+    ], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}
+    </script>
+    @endif
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>

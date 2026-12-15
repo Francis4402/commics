@@ -1,6 +1,21 @@
 @extends('layouts.app')
 
-@section('title', 'Comics Reader - DarkComic')
+@section('title', (($paginator->currentPage() ?? 1) > 1 ? 'Comics - Page ' . $paginator->currentPage() . ' - ' : 'Comics Reader - ') . config('app.name', 'DarkComic'))
+@section('meta_description', !empty($search) ? 'Search results for "' . $search . '" on ' . config('app.name', 'DarkComic') . '.' : 'Browse and read comics from multiple sources in a fast, dark-themed reader.')
+@section('meta_robots', ($robotsNoIndex ?? false) ? 'noindex,follow' : 'index,follow')
+@section('canonical', route('comic.index'))
+
+@push('head')
+<script type="application/ld+json">
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'CollectionPage',
+    'name' => config('app.name', 'DarkComic') . ' Comics',
+    'url' => route('comic.index'),
+    'description' => 'Browse and read comics from multiple sources.',
+], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}
+</script>
+@endpush
 
 @section('content')
 <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
