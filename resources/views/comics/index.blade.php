@@ -186,6 +186,12 @@
             @endforeach
         </div>
 
+        <!-- Center Zone: ExoClick Native Recommendation Widget (Zone 6138166) -->
+        <div class="my-6 sm:my-8 rounded-2xl bg-[#0e0e12] border border-zinc-800/70 p-3 sm:p-4 flex flex-col items-center justify-center overflow-hidden">
+            <ins class="eas6a97888e20" data-zoneid="6138166"></ins>
+            <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script>
+        </div>
+
         <!-- Front Page Pagination Controls (Pitch Black Dark Theme) -->
         @if(isset($paginator) && $paginator->hasPages())
             <div class="mt-8 sm:mt-12 pt-6 border-t border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">

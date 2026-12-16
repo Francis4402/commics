@@ -256,6 +256,12 @@
             @endif
         </div>
 
+        <!-- Center Zone: ExoClick Native Recommendation Widget (Zone 6138166) -->
+        <div class="my-6 sm:my-8 rounded-2xl bg-[#0e0e12] border border-zinc-800/70 p-3 sm:p-4 flex flex-col items-center justify-center overflow-hidden">
+            <ins class="eas6a97888e20" data-zoneid="6138166"></ins>
+            <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script>
+        </div>
+
     </div>
 </div>
 @endsection

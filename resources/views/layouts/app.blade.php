@@ -28,6 +28,7 @@
     <title>{{ $seoTitle }}</title>
     <meta name="description" content="{{ $seoDescription }}">
     <meta name="keywords" content="{{ $seoKeywords }}">
+    <meta name="6a97888e-site-verification" content="3d37227def435240d619687b44de39d2">
     <meta name="robots" content="{{ $seoRobots }}">
     <link rel="canonical" href="{{ $seoCanonical }}">
     <meta property="og:site_name" content="{{ $siteName }}">
@@ -44,6 +45,8 @@
     {!! json_encode($websiteSchema, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}
     </script>
     @stack('head')
+    <!-- ExoClick AdProvider Script -->
+    <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -162,10 +165,36 @@
         </div>
     @endif
 
-    <!-- Main Content Area -->
-    <main class="flex-1">
-        @yield('content')
-    </main>
+    <!-- Top Banner Ad Zone (Zone 6138160 - 728x90 Responsive) -->
+    <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-3 flex justify-center">
+        <div class="w-full max-w-[728px] min-h-[50px] sm:min-h-[90px] flex items-center justify-center overflow-hidden rounded-xl bg-[#0e0e12] border border-zinc-800/60">
+            <ins class="eas6a97888e2" data-zoneid="6138160"></ins>
+            <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script>
+        </div>
+    </div>
+
+    <!-- Main Content Area with Left Sidebar (Zone 5) & Right Sidebar -->
+    <div class="flex-1 w-full max-w-[1680px] mx-auto flex justify-center gap-4 px-2 sm:px-4">
+        <!-- Zone 5: Left Sidebar Skyscraper (160x600 Responsive) -->
+        <aside class="hidden 2xl:flex flex-col items-center shrink-0 w-[160px] pt-6">
+            <div class="sticky top-20 w-[160px] min-h-[600px] flex items-start justify-center rounded-xl bg-[#0e0e12] border border-zinc-800/60 overflow-hidden">
+                <ins class="eas6a97888e2" data-zoneid="6138162"></ins>
+                <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script>
+            </div>
+        </aside>
+
+        <main class="flex-1 min-w-0">
+            @yield('content')
+        </main>
+
+        <!-- Right Sidebar Rectangle (300x250 Responsive) -->
+        <aside class="hidden xl:flex flex-col items-center gap-4 shrink-0 w-[300px] pt-6">
+            <div class="sticky top-20 w-[300px] min-h-[250px] flex items-center justify-center rounded-xl bg-[#0e0e12] border border-zinc-800/60 overflow-hidden">
+                <ins class="eas6a97888e2" data-zoneid="6138164"></ins>
+                <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script>
+            </div>
+        </aside>
+    </div>
 
     <!-- Footer (Pitch Dark, Clean) -->
     <footer class="border-t border-zinc-900 bg-[#060608] mt-16 py-8">
@@ -183,7 +212,186 @@
         </div>
     </footer>
 
+    <!-- Bottom Right Outstream Video Ad (Zone 6138172) -->
+    <div id="exoBottomRightWidget" class="fixed bottom-16 right-3 z-40 w-[280px] sm:w-[320px] rounded-xl bg-[#121216]/95 border border-zinc-800 shadow-2xl overflow-hidden backdrop-blur-md">
+        <div class="flex items-center justify-between px-2.5 py-1 bg-zinc-900/90 border-b border-zinc-800/80">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Sponsored Video</span>
+            <button type="button" onclick="document.getElementById('exoBottomRightWidget').remove()" class="text-zinc-400 hover:text-white text-xs px-1" aria-label="Close ad">&times;</button>
+        </div>
+        <div class="p-1 flex items-center justify-center min-h-[160px]">
+            <ins class="eas6a97888e37" data-zoneid="6138172"></ins>
+            <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script>
+        </div>
+    </div>
+
+    <!-- Zone 6: Bottom Sticky Banner (Zone 6138174) -->
+    <div class="w-full flex justify-center">
+        <ins class="eas6a97888e17" data-zoneid="6138174"></ins>
+        <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script>
+    </div>
+
+    <!-- 5-Second Auto-Play Video Pre-Roll Modal (Triggered on Comic Card Click) -->
+    <div id="cardVideoAdModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+        <div class="w-full max-w-2xl rounded-2xl bg-[#111115] border border-zinc-800 shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2.5 bg-zinc-950 border-b border-zinc-800">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-zinc-200">Sponsored Video</span>
+                </div>
+                <span id="vastCountdownBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-zinc-800 text-rose-400">
+                    Loading ad... 5s
+                </span>
+            </div>
+            <div class="relative aspect-video bg-black flex items-center justify-center">
+                <video id="vastAdVideo" class="w-full h-full object-contain cursor-pointer" autoplay muted playsinline></video>
+                <div id="vastFallbackBox" class="hidden w-full h-full flex-col items-center justify-center p-4 text-center">
+                    <ins class="eas6a97888e2" data-zoneid="6138164"></ins>
+                    <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script>
+                </div>
+            </div>
+            <div class="flex items-center justify-between px-4 py-3 bg-zinc-950 border-t border-zinc-800">
+                <span id="vastStatusText" class="text-xs text-zinc-400">Your comic will open in <strong class="text-white" id="vastTimerNum">5</strong>s...</span>
+                <button id="vastContinueBtn" type="button" disabled
+                    class="px-4 py-2 rounded-xl text-xs font-extrabold bg-zinc-800 text-zinc-500 cursor-not-allowed transition-all">
+                    Please wait 5s
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ExoClick Popunder (Zone 6138178) -->
+    <script type="application/javascript">
+        var ad_idzone = "6138178",
+            ad_popup_fallback = false,
+            ad_popup_force = false,
+            ad_chrome_enabled = true,
+            ad_new_tab = false,
+            ad_frequency_period = 60,
+            ad_frequency_count = 1,
+            ad_trigger_method = 3,
+            ad_trigger_delay = 0,
+            ad_capping_enabled = true;
+    </script>
+    <script type="application/javascript" src="https://a.pemsrv.com/popunder1000.js"></script>
+
     @stack('scripts')
+    <script>
+        // 5-Second Auto-Play VAST Video Ad + Popunder on Comic Card Click
+        (function() {
+            const modal = document.getElementById('cardVideoAdModal');
+            const video = document.getElementById('vastAdVideo');
+            const fallbackBox = document.getElementById('vastFallbackBox');
+            const badge = document.getElementById('vastCountdownBadge');
+            const timerNum = document.getElementById('vastTimerNum');
+            const continueBtn = document.getElementById('vastContinueBtn');
+            const statusText = document.getElementById('vastStatusText');
+            const VAST_URL = 'https://s.magsrv.com/v1/vast.php?idz=6138170';
+
+            let targetHref = null;
+            let clickThroughUrl = null;
+            let countdownInterval = null;
+
+            function proceedToComic() {
+                if (countdownInterval) clearInterval(countdownInterval);
+                try { video.pause(); } catch (e) {}
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                if (targetHref) {
+                    const dest = targetHref;
+                    targetHref = null;
+                    window.location.href = dest;
+                }
+            }
+
+            video.addEventListener('click', function() {
+                if (clickThroughUrl) {
+                    window.open(clickThroughUrl, '_blank', 'noopener');
+                }
+            });
+
+            continueBtn.addEventListener('click', proceedToComic);
+
+            async function loadVastAndPlay() {
+                video.classList.remove('hidden');
+                fallbackBox.classList.add('hidden');
+                fallbackBox.classList.remove('flex');
+                clickThroughUrl = null;
+
+                try {
+                    const res = await fetch(VAST_URL, { credentials: 'omit' });
+                    const xmlText = await res.text();
+                    const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+
+                    // Fire VAST Impressions
+                    doc.querySelectorAll('Impression').forEach(imp => {
+                        const u = (imp.textContent || '').trim();
+                        if (u) { const img = new Image(); img.src = u; }
+                    });
+
+                    const ct = doc.querySelector('ClickThrough');
+                    if (ct && ct.textContent) {
+                        clickThroughUrl = ct.textContent.trim();
+                    }
+
+                    const mediaFiles = Array.from(doc.querySelectorAll('MediaFile'));
+                    const mp4 = mediaFiles.find(m => (m.getAttribute('type') || '').includes('mp4')) || mediaFiles[0];
+                    const mediaUrl = mp4 ? (mp4.textContent || '').trim() : '';
+
+                    if (mediaUrl) {
+                        video.src = mediaUrl;
+                        video.muted = true;
+                        await video.play().catch(() => {});
+                        return;
+                    }
+                } catch (e) {}
+
+                // Fallback to Banner if VAST has no fill
+                video.classList.add('hidden');
+                fallbackBox.classList.remove('hidden');
+                fallbackBox.classList.add('flex');
+            }
+
+            document.addEventListener('click', function(e) {
+                const cardLink = e.target.closest('.comic-card a[href]');
+                if (!cardLink || e.ctrlKey || e.metaKey || e.shiftKey) return;
+
+                e.preventDefault();
+                targetHref = cardLink.getAttribute('href');
+
+                let secondsLeft = 5;
+                badge.textContent = 'Ad · ' + secondsLeft + 's';
+                timerNum.textContent = String(secondsLeft);
+                statusText.innerHTML = 'Your comic will open in <strong class="text-white" id="vastTimerNum">' + secondsLeft + '</strong>s...';
+                continueBtn.disabled = true;
+                continueBtn.textContent = 'Please wait ' + secondsLeft + 's';
+                continueBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-zinc-800 text-zinc-500 cursor-not-allowed transition-all';
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+
+                loadVastAndPlay();
+
+                if (countdownInterval) clearInterval(countdownInterval);
+                countdownInterval = setInterval(function() {
+                    secondsLeft--;
+                    if (secondsLeft > 0) {
+                        badge.textContent = 'Ad · ' + secondsLeft + 's';
+                        const numEl = document.getElementById('vastTimerNum');
+                        if (numEl) numEl.textContent = String(secondsLeft);
+                        continueBtn.textContent = 'Please wait ' + secondsLeft + 's';
+                    } else {
+                        clearInterval(countdownInterval);
+                        badge.textContent = 'Ready';
+                        statusText.textContent = 'Opening comic...';
+                        continueBtn.disabled = false;
+                        continueBtn.textContent = 'Continue to Comic →';
+                        continueBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer transition-all shadow-lg';
+                        setTimeout(proceedToComic, 400);
+                    }
+                }, 1000);
+            });
+        })();
+    </script>
     <script>
         // Global Instant Progress Bar for fast visual feedback on clicks
         (function() {
