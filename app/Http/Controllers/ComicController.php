@@ -22,6 +22,100 @@ class ComicController extends Controller
      * Show comic catalog: automatically loads comics from all available sources!
      * Zero manual switching required.
      */
+    public function robots(Request $request)
+    {
+        $sitemapUrl = rtrim($request->getSchemeAndHttpHost(), '/') . '/sitemap.xml';
+        $lines = [
+            'User-agent: *',
+            'Allow: /',
+            'Disallow: /proxy/',
+            'Disallow: /read',
+            'Disallow: /*?*refresh=',
+            'Disallow: /*?*s=',
+            'Sitemap: ' . $sitemapUrl,
+            '',
+        ];
+
+        return response(implode("\n", $lines), 200, [
+            'Content-Type' => 'text/plain; charset=UTF-8',
+        ]);
+    }
+
+    /**
+     * XML sitemap for indexable comic URLs.
+     */
+    public function sitemap(Request $request)
+    {
+        $baseUrl = rtrim($request->getSchemeAndHttpHost(), '/');
+
+        $buildXml = function () use ($baseUrl): string {
+            $urls = [
+                [
+                    'loc' => $baseUrl . '/',
+                    'changefreq' => 'daily',
+                    'priority' => '1.0',
+                ],
+            ];
+
+            $seen = [$baseUrl . '/' => true];
+
+            try {
+                $sources = config('comic.sources', [$this->scraper->getDefaultSourceUrl()]);
+                $cacheKey = 'comic_multi_p1_s' . md5('_all_' . implode(',', $sources));
+                $result = Cache::get($cacheKey);
+
+                // Only use already-cached catalog data to keep sitemap fetch fast/reliable for crawlers.
+                $comics = is_array($result['comics'] ?? null) ? $result['comics'] : [];
+                foreach ($comics as $comic) {
+                    $slug = $comic['slug'] ?? $this->scraper->getComicSlug($comic['title'] ?? '', $comic['url'] ?? '');
+                    $slug = trim((string) $slug, '/');
+                    if ($slug === '') {
+                        continue;
+                    }
+
+                    $loc = $baseUrl . '/comic/' . rawurlencode($slug);
+                    if (isset($seen[$loc])) {
+                        continue;
+                    }
+
+                    $seen[$loc] = true;
+                    $urls[] = [
+                        'loc' => $loc,
+                        'changefreq' => 'daily',
+                        'priority' => '0.8',
+                    ];
+                }
+            } catch (\Throwable $e) {
+                Log::warning('Sitemap generation fallback: ' . $e->getMessage());
+            }
+
+            $body = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+            $body .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+            foreach ($urls as $url) {
+                $body .= "  <url>\n";
+                $body .= '    <loc>' . htmlspecialchars($url['loc'], ENT_XML1 | ENT_COMPAT, 'UTF-8') . "</loc>\n";
+                $body .= '    <changefreq>' . $url['changefreq'] . "</changefreq>\n";
+                $body .= '    <priority>' . $url['priority'] . "</priority>\n";
+                $body .= "  </url>\n";
+            }
+            $body .= '</urlset>' . "\n";
+
+            return $body;
+        };
+
+        try {
+            $xml = Cache::remember('seo_sitemap_xml_v4_' . md5($baseUrl), 1800, $buildXml);
+        } catch (\Throwable $e) {
+            Log::warning('Sitemap cache unavailable: ' . $e->getMessage());
+            $xml = $buildXml();
+        }
+
+        return response($xml, 200, [
+            'Content-Type' => 'application/xml; charset=UTF-8',
+            'Cache-Control' => 'public, max-age=1800',
+        ]);
+    }
+
     public function index(Request $request)
     {
         $sources = config('comic.sources', [$this->scraper->getDefaultSourceUrl()]);
@@ -360,7 +454,8 @@ class ComicController extends Controller
         if ($request->header('If-None-Match') === $etag) {
             return response('', 304)
                 ->header('ETag', $etag)
-                ->header('Cache-Control', 'public, max-age=2592000, immutable');
+                ->header('Cache-Control', 'public, max-age=2592000, immutable')
+                ->header('X-Robots-Tag', 'noindex, nofollow');
         }
 
         // Dedicated disk cache directory for binary image streams
@@ -381,6 +476,7 @@ class ComicController extends Controller
                 'ETag' => $etag,
                 'Cache-Control' => 'public, max-age=2592000, immutable',
                 'Access-Control-Allow-Origin' => '*',
+                'X-Robots-Tag' => 'noindex, nofollow',
             ]);
         }
 
@@ -428,6 +524,7 @@ class ComicController extends Controller
                     'ETag' => $etag,
                     'Cache-Control' => 'public, max-age=2592000, immutable',
                     'Access-Control-Allow-Origin' => '*',
+                    'X-Robots-Tag' => 'noindex, nofollow',
                 ]);
             }
 
@@ -438,73 +535,4 @@ class ComicController extends Controller
         }
     }
 
-    /**
-     * Generate XML sitemap for search engines.
-     */
-    public function sitemap()
-    {
-        $baseUrl = rtrim(config('app.url', 'https://hcomix.cc'), '/');
-
-        $xml = Cache::remember('comic_sitemap_xml_v2', 3600, function () use ($baseUrl) {
-            // Start with a default list so we always have at least the home page even if scraping fails
-            $urls = [
-                [
-                    'loc' => $baseUrl . '/',
-                    'changefreq' => 'hourly',
-                    'priority' => '1.0',
-                ],
-            ];
-
-            $seen = [$baseUrl . '/' => true];
-
-            try {
-                $sources = config('comic.sources', [$this->scraper->getDefaultSourceUrl()]);
-                // We scrape page 1 to get the initial list of comics
-                $data = $this->scraper->scrapeMultipleCatalogs($sources, 1, null, null);
-
-                if (!empty($data['comics'])) {
-                    foreach (($data['comics'] ?? []) as $comic) {
-                        // Use raw slug or fallback to a safe slug if missing
-                        $slug = $comic['slug'] ?? (\Illuminate\Support\Str::slug($comic['title'] ?? ''));
-                        if ($slug === '') {
-                            continue;
-                        }
-                        
-                        // We use the path directly. Note: urlencode is used for safety, 
-                        // but we ensure it's a valid URL structure.
-                        $loc = $baseUrl . '/comic/' . $slug;
-                        
-                        if (isset($seen[$loc])) {
-                            continue;
-                        }
-                        $seen[$loc] = true;
-                        $urls[] = [
-                            'loc' => $loc,
-                            'changefreq' => 'daily',
-                            'priority' => '0.8',
-                        ];
-                    }
-                }
-            } catch (\Throwable $e) {
-                Log::warning('Sitemap scrape failed: ' . $e->getMessage());
-            }
-
-            $lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
-            foreach ($urls as $item) {
-                $lines[] = '  <url>';
-                // htmlspecialchars handles special chars like & or < in the URL
-                $lines[] = '    <loc>' . htmlspecialchars($item['loc'], ENT_XML1, 'UTF-8') . '</loc>';
-                $lines[] = '    <changefreq>' . $item['changefreq'] . '</changefreq>';
-                $lines[] = '    <priority>' . $item['priority'] . '</priority>';
-                $lines[] = '  </url>';
-            }
-            $lines[] = '</urlset>';
-
-            return implode("\n", $lines);
-        });
-
-        return response($xml, 200)
-            ->header('Content-Type', 'application/xml; charset=utf-8')
-            ->header('Cache-Control', 'public, max-age=3600');
-    }
 }

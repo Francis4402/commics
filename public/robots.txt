@@ -1,6 +1,0 @@
-User-agent: *
-Disallow: /proxy/
-Disallow: /read
-Allow: /
-
-Sitemap: https://hcomix.cc/sitemap.xml
