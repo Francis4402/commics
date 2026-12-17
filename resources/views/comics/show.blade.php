@@ -19,28 +19,30 @@
 @php
     $seoComicUrl = route('comic.show', ['slug' => $comic['slug'] ?? \Illuminate\Support\Str::slug($comic['title'] ?? 'comic')]);
     $seoComicImage = ($comic['cover'] ?? '') ? (config('comic.proxy_images') && !str_starts_with($comic['cover'], 'data:') ? route('comic.proxy', ['url' => $comic['cover'], 'referer' => $comic['url'] ?? '']) : $comic['cover']) : null;
+    $bookSchema = array_filter([
+        "\x40context" => 'https://schema.org',
+        "\x40type" => 'Book',
+        'name' => $comic['title'] ?? 'Comic',
+        'url' => $seoComicUrl,
+        'description' => \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($comic['description'] ?? ''))), 300, ''),
+        'image' => $seoComicImage,
+        'author' => !empty($comic['author']) ? ["\x40type" => 'Person', 'name' => $comic['author']] : null,
+        'genre' => $comic['genres'] ?? [],
+    ]);
+    $breadcrumbSchema = [
+        "\x40context" => 'https://schema.org',
+        "\x40type" => 'BreadcrumbList',
+        'itemListElement' => [
+            ["\x40type" => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('comic.index')],
+            ["\x40type" => 'ListItem', 'position' => 2, 'name' => $comic['title'] ?? 'Comic', 'item' => $seoComicUrl],
+        ],
+    ];
 @endphp
 <script type="application/ld+json">
-{!! json_encode(array_filter([
-    '@context' => 'https://schema.org',
-    '@type' => 'Book',
-    'name' => $comic['title'] ?? 'Comic',
-    'url' => $seoComicUrl,
-    'description' => \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($comic['description'] ?? ''))), 300, ''),
-    'image' => $seoComicImage,
-    'author' => !empty($comic['author']) ? ['@type' => 'Person', 'name' => $comic['author']] : null,
-    'genre' => $comic['genres'] ?? [],
-]), JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}
+{!! json_encode($bookSchema, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}
 </script>
 <script type="application/ld+json">
-{!! json_encode([
-    '@context' => 'https://schema.org',
-    '@type' => 'BreadcrumbList',
-    'itemListElement' => [
-        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('comic.index')],
-        ['@type' => 'ListItem', 'position' => 2, 'name' => $comic['title'] ?? 'Comic', 'item' => $seoComicUrl],
-    ],
-], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}
+{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}
 </script>
 @endpush
 

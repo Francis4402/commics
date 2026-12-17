@@ -7,15 +7,18 @@
 @section('canonical', route('comic.index'))
 
 @push('head')
+@php
+    $collectionSchema = [
+        "\x40context" => 'https://schema.org',
+        "\x40type" => 'CollectionPage',
+        'name' => config('app.name', 'HComicx') . ' - Hentai Comics, Manhwa 18+ & Adult Manga Reader',
+        'url' => route('comic.index'),
+        'description' => 'Read free hentai comics, uncensored manhwa 18+, adult manga, doujinshi, and colored webtoons online in English.',
+        'keywords' => 'hentai comics, manhwa 18+, adult manga, uncensored webtoons, doujinshi, free comic reader',
+    ];
+@endphp
 <script type="application/ld+json">
-{!! json_encode([
-    '@context' => 'https://schema.org',
-    '@type' => 'CollectionPage',
-    'name' => config('app.name', 'HComicx') . ' - Hentai Comics, Manhwa 18+ & Adult Manga Reader',
-    'url' => route('comic.index'),
-    'description' => 'Read free hentai comics, uncensored manhwa 18+, adult manga, doujinshi, and colored webtoons online in English.',
-    'keywords' => 'hentai comics, manhwa 18+, adult manga, uncensored webtoons, doujinshi, free comic reader',
-], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}
+{!! json_encode($collectionSchema, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}
 </script>
 @endpush
 
