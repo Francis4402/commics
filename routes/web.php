@@ -4,7 +4,7 @@ use App\Http\Controllers\ComicController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [ComicController::class, 'index'])->name('comic.index');
-Route::get('/sitemap.xml', [ComicController::class, 'sitemap'])
+Route::get('/sitmap.xml', [ComicController::class, 'sitemap'])
     ->name('comic.sitemap')
     ->withoutMiddleware([
         \Illuminate\Cookie\Middleware\EncryptCookies::class,
