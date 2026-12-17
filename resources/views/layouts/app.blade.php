@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @php
-        $siteName = config('app.name', 'DarkComic');
+        $siteName = config('app.name', 'HComicx');
         $siteBaseUrl = rtrim(config('app.url', url('/')), '/');
         $seoTitle = trim($__env->yieldContent('title', $siteName . ' - Read Hentai Comics, Manhwa 18+ and Adult Manga Online'));
         $seoDescription = trim($__env->yieldContent('meta_description', 'Read free hentai comics, uncensored manhwa 18+, adult manga, doujinshi, and colored webtoons online in English with a fast OLED dark-mode reader.'));
@@ -121,7 +121,7 @@
                             <i class="fa-solid fa-book-skull text-white text-lg"></i>
                         </div>
                         <div class="flex flex-col">
-                            <span class="text-xl sm:text-2xl font-black tracking-tight text-white group-hover:text-rose-500 transition-colors">DarkComic</span>
+                            <span class="text-xl sm:text-2xl font-black tracking-tight text-white group-hover:text-rose-500 transition-colors">HComicx</span>
                             <span class="text-[10px] uppercase font-bold tracking-widest text-zinc-400 -mt-1 hidden sm:block">Comic Reader</span>
                         </div>
                     </a>
@@ -203,7 +203,7 @@
                 <div class="w-6 h-6 rounded-lg bg-rose-600 flex items-center justify-center text-white text-[10px]">
                     <i class="fa-solid fa-book-skull"></i>
                 </div>
-                <span class="font-bold text-zinc-300">DarkComic Reader</span>
+                <span class="font-bold text-zinc-300">HComicx Reader</span>
                 <span>&bull; Direct In-Browser Reading (Zero External Redirects)</span>
             </div>
             <div class="text-zinc-500 text-[11px]">
