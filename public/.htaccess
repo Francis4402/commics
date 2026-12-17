@@ -5,6 +5,10 @@
 
     RewriteEngine On
 
+    # Serve SEO endpoints through Laravel even if static files exist on disk
+    RewriteRule ^robots\.txt$ index.php [L]
+    RewriteRule ^sitemap\.xml$ index.php [L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
