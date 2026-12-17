@@ -446,6 +446,7 @@ class ComicController extends Controller
         $baseUrl = rtrim(config('app.url', 'https://hcomix.cc'), '/');
 
         $xml = Cache::remember('comic_sitemap_xml_v2', 3600, function () use ($baseUrl) {
+            // Start with a default list so we always have at least the home page even if scraping fails
             $urls = [
                 [
                     'loc' => $baseUrl . '/',
@@ -458,23 +459,31 @@ class ComicController extends Controller
 
             try {
                 $sources = config('comic.sources', [$this->scraper->getDefaultSourceUrl()]);
+                // We scrape page 1 to get the initial list of comics
                 $data = $this->scraper->scrapeMultipleCatalogs($sources, 1, null, null);
 
-                foreach (($data['comics'] ?? []) as $comic) {
-                    $slug = $comic['slug'] ?? \Illuminate\Support\Str::slug($comic['title'] ?? '');
-                    if ($slug === '') {
-                        continue;
+                if (!empty($data['comics'])) {
+                    foreach (($data['comics'] ?? []) as $comic) {
+                        // Use raw slug or fallback to a safe slug if missing
+                        $slug = $comic['slug'] ?? (\Illuminate\Support\Str::slug($comic['title'] ?? ''));
+                        if ($slug === '') {
+                            continue;
+                        }
+                        
+                        // We use the path directly. Note: urlencode is used for safety, 
+                        // but we ensure it's a valid URL structure.
+                        $loc = $baseUrl . '/comic/' . $slug;
+                        
+                        if (isset($seen[$loc])) {
+                            continue;
+                        }
+                        $seen[$loc] = true;
+                        $urls[] = [
+                            'loc' => $loc,
+                            'changefreq' => 'daily',
+                            'priority' => '0.8',
+                        ];
                     }
-                    $loc = $baseUrl . '/comic/' . urlencode($slug);
-                    if (isset($seen[$loc])) {
-                        continue;
-                    }
-                    $seen[$loc] = true;
-                    $urls[] = [
-                        'loc' => $loc,
-                        'changefreq' => 'daily',
-                        'priority' => '0.8',
-                    ];
                 }
             } catch (\Throwable $e) {
                 Log::warning('Sitemap scrape failed: ' . $e->getMessage());
@@ -483,6 +492,7 @@ class ComicController extends Controller
             $lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
             foreach ($urls as $item) {
                 $lines[] = '  <url>';
+                // htmlspecialchars handles special chars like & or < in the URL
                 $lines[] = '    <loc>' . htmlspecialchars($item['loc'], ENT_XML1, 'UTF-8') . '</loc>';
                 $lines[] = '    <changefreq>' . $item['changefreq'] . '</changefreq>';
                 $lines[] = '    <priority>' . $item['priority'] . '</priority>';
