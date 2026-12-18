@@ -47,8 +47,12 @@ class ComicController extends Controller
     public function sitemap(Request $request)
     {
         $baseUrl = rtrim($request->getSchemeAndHttpHost(), '/');
+        if (str_starts_with($baseUrl, 'http://') && !str_contains($baseUrl, '127.0.0.1') && !str_contains($baseUrl, 'localhost')) {
+            $baseUrl = 'https://' . substr($baseUrl, 7);
+        }
+        $cacheBusterKey = 'seo_sitemap_xml_v5_' . md5($baseUrl);
 
-        $buildXml = function () use ($baseUrl): string {
+        $buildXml = function () use ($baseUrl): array {
             $urls = [
                 [
                     'loc' => $baseUrl . '/',
@@ -64,7 +68,10 @@ class ComicController extends Controller
                 $cacheKey = 'comic_multi_p1_s' . md5('_all_' . implode(',', $sources));
                 $result = Cache::get($cacheKey);
 
-                // Only use already-cached catalog data to keep sitemap fetch fast/reliable for crawlers.
+                if (!is_array($result['comics'] ?? null) || empty($result['comics'])) {
+                    $result = $this->scraper->scrapeMultipleCatalogs($sources, 1, null, null);
+                }
+
                 $comics = is_array($result['comics'] ?? null) ? $result['comics'] : [];
                 foreach ($comics as $comic) {
                     $slug = $comic['slug'] ?? $this->scraper->getComicSlug($comic['title'] ?? '', $comic['url'] ?? '');
@@ -100,14 +107,22 @@ class ComicController extends Controller
             }
             $body .= '</urlset>' . "\n";
 
-            return $body;
+            return ['xml' => $body, 'count' => count($urls)];
         };
 
         try {
-            $xml = Cache::remember('seo_sitemap_xml_v4_' . md5($baseUrl), 1800, $buildXml);
+            $xml = Cache::get($cacheBusterKey);
+            if (!is_string($xml) || $xml === '') {
+                $built = $buildXml();
+                $xml = $built['xml'];
+                // Only cache when comic URLs were populated so empty fallback never sticks
+                if ($built['count'] > 1) {
+                    Cache::put($cacheBusterKey, $xml, 1800);
+                }
+            }
         } catch (\Throwable $e) {
             Log::warning('Sitemap cache unavailable: ' . $e->getMessage());
-            $xml = $buildXml();
+            $xml = $buildXml()['xml'];
         }
 
         return response($xml, 200, [
