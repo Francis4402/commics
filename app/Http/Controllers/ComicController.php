@@ -24,7 +24,7 @@ class ComicController extends Controller
      */
     public function robots(Request $request)
     {
-        $sitemapUrl = rtrim($request->getSchemeAndHttpHost(), '/') . '/sitemap.xml';
+        $sitemapUrl = rtrim($request->getSchemeAndHttpHost(), '/') . '/sitmap.xml';
         $lines = [
             'User-agent: *',
             'Allow: /',
