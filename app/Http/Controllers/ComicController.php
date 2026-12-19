@@ -8,8 +8,6 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
-use Spatie\Sitemap\Sitemap;
-use Spatie\Sitemap\Tags\Url;
 
 class ComicController extends Controller
 {
@@ -44,7 +42,8 @@ class ComicController extends Controller
     }
 
     /**
-     * XML sitemap for indexable comic URLs (generated via spatie/laravel-sitemap).
+     * XML sitemap for indexable comic URLs.
+     * Uses spatie/laravel-sitemap when installed; falls back to safe XML output.
      */
     public function sitemap(Request $request)
     {
@@ -53,12 +52,16 @@ class ComicController extends Controller
             $baseUrl = 'https://' . substr($baseUrl, 7);
         }
 
-        $cacheKey = 'seo_sitemap_spatie_v1_' . md5($baseUrl);
+        $cacheKey = 'seo_sitemap_v6_' . md5($baseUrl);
 
         $buildXml = function () use ($baseUrl): string {
-            $sitemap = Sitemap::create()
-                ->add(Url::create($baseUrl . '/')->setChangeFrequency(Url::CHANGE_FREQUENCY_DAILY)->setPriority(1.0));
-
+            $items = [
+                [
+                    'loc' => $baseUrl . '/',
+                    'changefreq' => 'daily',
+                    'priority' => '1.0',
+                ],
+            ];
             $seen = [$baseUrl . '/' => true];
 
             try {
@@ -82,17 +85,41 @@ class ComicController extends Controller
                     }
 
                     $seen[$loc] = true;
-                    $sitemap->add(
-                        Url::create($loc)
-                            ->setChangeFrequency(Url::CHANGE_FREQUENCY_DAILY)
-                            ->setPriority(0.8)
-                    );
+                    $items[] = [
+                        'loc' => $loc,
+                        'changefreq' => 'daily',
+                        'priority' => '0.8',
+                    ];
                 }
             } catch (\Throwable $e) {
                 Log::warning('Sitemap generation fallback: ' . $e->getMessage());
             }
 
-            return $sitemap->render();
+            if (class_exists(\Spatie\Sitemap\Sitemap::class) && class_exists(\Spatie\Sitemap\Tags\Url::class)) {
+                $sitemap = \Spatie\Sitemap\Sitemap::create();
+                foreach ($items as $item) {
+                    $sitemap->add(
+                        \Spatie\Sitemap\Tags\Url::create($item['loc'])
+                            ->setChangeFrequency($item['changefreq'])
+                            ->setPriority((float) $item['priority'])
+                    );
+                }
+
+                return $sitemap->render();
+            }
+
+            $body = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+            $body .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+            foreach ($items as $item) {
+                $body .= "  <url>\n";
+                $body .= '    <loc>' . htmlspecialchars($item['loc'], ENT_XML1 | ENT_COMPAT, 'UTF-8') . "</loc>\n";
+                $body .= '    <changefreq>' . $item['changefreq'] . "</changefreq>\n";
+                $body .= '    <priority>' . $item['priority'] . "</priority>\n";
+                $body .= "  </url>\n";
+            }
+            $body .= '</urlset>' . "\n";
+
+            return $body;
         };
 
         try {
