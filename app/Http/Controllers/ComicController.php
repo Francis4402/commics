@@ -8,6 +8,8 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Spatie\Sitemap\Sitemap;
+use Spatie\Sitemap\Tags\Url;
 
 class ComicController extends Controller
 {
@@ -42,7 +44,7 @@ class ComicController extends Controller
     }
 
     /**
-     * XML sitemap for indexable comic URLs.
+     * XML sitemap for indexable comic URLs (generated via spatie/laravel-sitemap).
      */
     public function sitemap(Request $request)
     {
@@ -50,32 +52,26 @@ class ComicController extends Controller
         if (str_starts_with($baseUrl, 'http://') && !str_contains($baseUrl, '127.0.0.1') && !str_contains($baseUrl, 'localhost')) {
             $baseUrl = 'https://' . substr($baseUrl, 7);
         }
-        $cacheBusterKey = 'seo_sitemap_xml_v5_' . md5($baseUrl);
 
-        $buildXml = function () use ($baseUrl): array {
-            $urls = [
-                [
-                    'loc' => $baseUrl . '/',
-                    'changefreq' => 'daily',
-                    'priority' => '1.0',
-                ],
-            ];
+        $cacheKey = 'seo_sitemap_spatie_v1_' . md5($baseUrl);
+
+        $buildXml = function () use ($baseUrl): string {
+            $sitemap = Sitemap::create()
+                ->add(Url::create($baseUrl . '/')->setChangeFrequency(Url::CHANGE_FREQUENCY_DAILY)->setPriority(1.0));
 
             $seen = [$baseUrl . '/' => true];
 
             try {
                 $sources = config('comic.sources', [$this->scraper->getDefaultSourceUrl()]);
-                $cacheKey = 'comic_multi_p1_s' . md5('_all_' . implode(',', $sources));
-                $result = Cache::get($cacheKey);
+                $catalogCacheKey = 'comic_multi_p1_s' . md5('_all_' . implode(',', $sources));
+                $result = Cache::get($catalogCacheKey);
 
                 if (!is_array($result['comics'] ?? null) || empty($result['comics'])) {
                     $result = $this->scraper->scrapeMultipleCatalogs($sources, 1, null, null);
                 }
 
-                $comics = is_array($result['comics'] ?? null) ? $result['comics'] : [];
-                foreach ($comics as $comic) {
-                    $slug = $comic['slug'] ?? $this->scraper->getComicSlug($comic['title'] ?? '', $comic['url'] ?? '');
-                    $slug = trim((string) $slug, '/');
+                foreach ((array) ($result['comics'] ?? []) as $comic) {
+                    $slug = trim((string) ($comic['slug'] ?? $this->scraper->getComicSlug($comic['title'] ?? '', $comic['url'] ?? '')), '/');
                     if ($slug === '') {
                         continue;
                     }
@@ -86,43 +82,31 @@ class ComicController extends Controller
                     }
 
                     $seen[$loc] = true;
-                    $urls[] = [
-                        'loc' => $loc,
-                        'changefreq' => 'daily',
-                        'priority' => '0.8',
-                    ];
+                    $sitemap->add(
+                        Url::create($loc)
+                            ->setChangeFrequency(Url::CHANGE_FREQUENCY_DAILY)
+                            ->setPriority(0.8)
+                    );
                 }
             } catch (\Throwable $e) {
                 Log::warning('Sitemap generation fallback: ' . $e->getMessage());
             }
 
-            $body = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
-            $body .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
-            foreach ($urls as $url) {
-                $body .= "  <url>\n";
-                $body .= '    <loc>' . htmlspecialchars($url['loc'], ENT_XML1 | ENT_COMPAT, 'UTF-8') . "</loc>\n";
-                $body .= '    <changefreq>' . $url['changefreq'] . "</changefreq>\n";
-                $body .= '    <priority>' . $url['priority'] . "</priority>\n";
-                $body .= "  </url>\n";
-            }
-            $body .= '</urlset>' . "\n";
-
-            return ['xml' => $body, 'count' => count($urls)];
+            return $sitemap->render();
         };
 
         try {
-            $xml = Cache::get($cacheBusterKey);
+            $xml = Cache::get($cacheKey);
             if (!is_string($xml) || $xml === '') {
-                $built = $buildXml();
-                $xml = $built['xml'];
-                // Only cache when comic URLs were populated so empty fallback never sticks
-                if ($built['count'] > 1) {
-                    Cache::put($cacheBusterKey, $xml, 1800);
+                $xml = $buildXml();
+                // Cache only when comic URLs were included (avoid sticky homepage-only fallback)
+                if (substr_count($xml, '<loc>') > 1) {
+                    Cache::put($cacheKey, $xml, 1800);
                 }
             }
         } catch (\Throwable $e) {
             Log::warning('Sitemap cache unavailable: ' . $e->getMessage());
-            $xml = $buildXml()['xml'];
+            $xml = $buildXml();
         }
 
         return response($xml, 200, [
