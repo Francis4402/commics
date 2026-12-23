@@ -24,7 +24,12 @@ class ComicController extends Controller
      */
     public function robots(Request $request)
     {
-        $sitemapUrl = rtrim($request->getSchemeAndHttpHost(), '/') . '/sitmap.xml';
+        $baseUrl = rtrim($request->getSchemeAndHttpHost(), '/');
+        if (str_starts_with($baseUrl, 'http://') && !str_contains($baseUrl, '127.0.0.1') && !str_contains($baseUrl, 'localhost')) {
+            $baseUrl = 'https://' . substr($baseUrl, 7);
+        }
+
+        $sitemapUrl = $baseUrl . '/sitmap.xml';
         $lines = [
             'User-agent: *',
             'Allow: /',
@@ -32,12 +37,35 @@ class ComicController extends Controller
             'Disallow: /read',
             'Disallow: /*?*refresh=',
             'Disallow: /*?*s=',
+            'Disallow: /*?*source=',
+            'Disallow: /*?*filter=',
+            'Disallow: /*?*category=',
             'Sitemap: ' . $sitemapUrl,
             '',
         ];
 
         return response(implode("\n", $lines), 200, [
             'Content-Type' => 'text/plain; charset=UTF-8',
+            'Cache-Control' => 'public, max-age=3600',
+        ]);
+    }
+
+    /**
+     * Ads.txt for ad network verification/authorization (TrafficStars provides lines when configured).
+     */
+    public function adsTxt()
+    {
+        $content = trim((string) config('trafficstars.ads_txt', ''));
+        if ($content === '') {
+            return response("# ads.txt not configured\n", 200, [
+                'Content-Type' => 'text/plain; charset=UTF-8',
+                'Cache-Control' => 'public, max-age=3600',
+            ]);
+        }
+
+        return response($content . "\n", 200, [
+            'Content-Type' => 'text/plain; charset=UTF-8',
+            'Cache-Control' => 'public, max-age=3600',
         ]);
     }
 
@@ -254,6 +282,19 @@ class ComicController extends Controller
             $pageComics = array_slice($filteredComics, 0, $perPage);
         }
 
+        // SEO: popular/trending keyword tags (static + from visible comic titles)
+        $popularTags = [
+            'hentai comics', 'manhwa 18+', 'adult manga', 'uncensored manhwa', 'doujinshi',
+            'colored webtoon', 'porn comics', 'manga18', '18+ comics online', 'english hentai manga',
+        ];
+        foreach (array_slice($allComics, 0, 18) as $c) {
+            $t = trim((string) ($c['title'] ?? ''));
+            if ($t !== '' && mb_strlen($t) <= 40) {
+                $popularTags[] = $t;
+            }
+        }
+        $popularTags = array_values(array_slice(array_unique($popularTags), 0, 24));
+
         // Calculate total for paginator
         $hasMoreBatches = ($totalInBatch >= $perPage);
         $estimatedTotal = max($totalInBatch, $page * $perPage + ($hasMoreBatches ? ($perPage * 3) : 0));
@@ -286,6 +327,7 @@ class ComicController extends Controller
             'activeCategory' => $activeCategory,
             'sourceStats' => $result['source_stats'] ?? [],
             'search' => $search,
+            'popularTags' => $popularTags,
             'errors' => $result['errors'] ?? [],
             'robotsNoIndex' => $robotsNoIndex,
         ]);

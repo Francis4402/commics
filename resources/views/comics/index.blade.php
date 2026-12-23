@@ -1,8 +1,20 @@
 @extends('layouts.app')
 
-@section('title', (($paginator->currentPage() ?? 1) > 1 ? 'Read Hentai Comics, Manhwa 18+ - Page ' . $paginator->currentPage() . ' | ' : 'Read Hentai Comics, Manhwa 18+ and Adult Manga Online Free | ') . config('app.name', 'HComicx'))
-@section('meta_description', !empty($search) ? 'Search results for "' . $search . '" — read hentai comics, manhwa 18+, adult manga, and colored webtoons online free on ' . config('app.name', 'HComicx') . '.' : 'Read free hentai comics, uncensored manhwa 18+, adult manga, doujinshi, and colored webtoons online in English. No sign-up, fast OLED dark-mode reader.')
-@section('meta_keywords', 'read hentai comics online, manhwa 18+, free hentai manga, uncensored manhwa, colored hentai webtoons, adult manga reader, doujinshi online, porn comics, manhwa18, manga18fx, asura scans, myhentaicomics, hdporncomics, free english chapters')
+@section('title', !empty($search) ? ('Search "' . $search . '" - Hentai Comics & Manhwa 18+ | ' . config('app.name', 'HComicx')) : ((($paginator->currentPage() ?? 1) > 1 ? 'Read Hentai Comics, Manhwa 18+ - Page ' . $paginator->currentPage() . ' | ' : 'Read Hentai Comics, Manhwa 18+ and Adult Manga Online Free | ') . config('app.name', 'HComicx')))
+@section('meta_description', !empty($search) ? 'Search results for "' . $search . '" on ' . config('app.name', 'HComicx') . '. Read hentai comics, manhwa 18+, adult manga, doujinshi, and colored webtoons online free.' : 'Read free hentai comics, uncensored manhwa 18+, adult manga, doujinshi, and colored webtoons online in English. No sign-up, fast OLED dark-mode reader.')
+@section('meta_keywords', implode(', ', array_filter(array_merge([
+    'read hentai comics online',
+    'manhwa 18+',
+    'free hentai manga',
+    'uncensored manhwa',
+    'colored hentai webtoons',
+    'adult manga reader',
+    'doujinshi online',
+    'porn comics',
+    'manga18',
+    'hentai webtoon english',
+    !empty($search) ? $search : null,
+], array_slice($popularTags ?? [], 0, 12)))))
 @section('meta_robots', ($robotsNoIndex ?? false) ? 'noindex,follow' : 'index,follow')
 @section('canonical', route('comic.index'))
 
@@ -14,7 +26,7 @@
         'name' => config('app.name', 'HComicx') . ' - Hentai Comics, Manhwa 18+ & Adult Manga Reader',
         'url' => route('comic.index'),
         'description' => 'Read free hentai comics, uncensored manhwa 18+, adult manga, doujinshi, and colored webtoons online in English.',
-        'keywords' => 'hentai comics, manhwa 18+, adult manga, uncensored webtoons, doujinshi, free comic reader',
+        'keywords' => implode(', ', array_slice($popularTags ?? ['hentai comics', 'manhwa 18+', 'adult manga'], 0, 10)),
     ];
 @endphp
 <script type="application/ld+json">
@@ -87,6 +99,24 @@
             <a href="{{ route('comic.index') }}" class="text-xs font-bold text-rose-400 hover:text-rose-300">
                 Clear Search
             </a>
+        </div>
+    @endif
+
+    <!-- Popular Searches / SEO Keywords -->
+    @if(!empty($popularTags))
+        <div class="mb-5 sm:mb-6">
+            <div class="flex items-center gap-2 mb-2">
+                <i class="fa-solid fa-fire text-rose-500 text-xs"></i>
+                <span class="text-[11px] sm:text-xs font-black uppercase tracking-wider text-zinc-400">Popular Searches</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                @foreach($popularTags as $tag)
+                    <a href="{{ route('comic.index', ['s' => $tag]) }}"
+                       class="px-3 py-1.5 rounded-lg bg-[#121216] hover:bg-zinc-800 border border-zinc-800 hover:border-rose-700/60 text-[11px] sm:text-xs font-semibold text-zinc-300 hover:text-white transition-colors">
+                        {{ $tag }}
+                    </a>
+                @endforeach
+            </div>
         </div>
     @endif
 
