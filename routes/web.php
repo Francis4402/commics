@@ -13,10 +13,8 @@ Route::withoutMiddleware([
     \Illuminate\View\Middleware\ShareErrorsFromSession::class,
     \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class,
 ])->group(function () {
-    Route::get('/sitmap.xml', [ComicController::class, 'sitemap'])->name('comic.sitemap');
-    Route::get('/sitemap.xml', [ComicController::class, 'sitemap']); // alias for crawlers/tools expecting standard name
+    Route::get('/sitemap.xml', [ComicController::class, 'sitemap'])->name('comic.sitemap');
     Route::get('/robots.txt', [ComicController::class, 'robots'])->name('comic.robots');
-    Route::get('/ads.txt', [ComicController::class, 'adsTxt'])->name('ads.txt');
 });
 
 Route::get('/dmca', [LegalController::class, 'dmca'])->name('legal.dmca');
