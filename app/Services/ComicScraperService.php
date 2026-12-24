@@ -256,6 +256,25 @@ class ComicScraperService
     }
 
     /**
+     * Filter out comics matching strictly prohibited adult ad-network keywords
+     * (underage/CSAM-adjacent, incest, non-consensual, bestiality, extreme gore/scat).
+     */
+    public function isCompliantComic(array $comic): bool
+    {
+        $haystack = strtolower(trim(
+            ($comic['title'] ?? '') . ' ' .
+            ($comic['url'] ?? '') . ' ' .
+            implode(' ', (array) ($comic['categories'] ?? []))
+        ));
+
+        if ($haystack === '') {
+            return true;
+        }
+
+        return preg_match('/\b(loli|lolicon|shota|shotacon|underage|child|preteen|incest|stepmom|stepsister|stepbrother|stepdad|rape|non-?con|bestiality|zoophilia|torture|snuff|scat|scatophilia|urination)\b/i', $haystack) !== 1;
+    }
+
+    /**
      * Deduplicate comic list so the same story never appears twice.
      * Merges mirror sources, categories, and cover images from alternative links into the primary card.
      */
@@ -264,6 +283,9 @@ class ComicScraperService
         $unique = [];
 
         foreach ($comics as $comic) {
+            if (!$this->isCompliantComic($comic)) {
+                continue;
+            }
             $storyKey = $this->normalizeStoryKey($comic['title'] ?? '', $comic['url'] ?? '');
 
             if (!isset($unique[$storyKey])) {
