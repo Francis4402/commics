@@ -5,4 +5,4 @@ Disallow: /read
 Disallow: /*?*refresh=
 Disallow: /*?*s=
 
-Sitemap: https://hcomix.cc/sitmap.xml
+Sitemap: https://hcomix.cc/sitemap.xml

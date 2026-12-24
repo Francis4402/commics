@@ -32,7 +32,7 @@
     <meta name="robots" content="{{ $seoRobots }}">
     <meta name="theme-color" content="#09090b">
     <link rel="canonical" href="{{ $seoCanonical }}">
-    <link rel="alternate" type="application/rss+xml" title="{{ $siteName }} sitemap" href="{{ rtrim($siteBaseUrl, '/') }}/sitmap.xml">
+    <link rel="alternate" type="application/rss+xml" title="{{ $siteName }} sitemap" href="{{ rtrim($siteBaseUrl, '/') }}/sitemap.xml">
     <meta property="og:locale" content="en_US">
     <meta property="og:site_name" content="{{ $siteName }}">
     <meta property="og:type" content="{{ $seoType }}">
