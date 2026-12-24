@@ -258,10 +258,10 @@
             @endif
         </div>
 
-        @if(config('trafficstars.enabled'))
+        @if(config('trafficstars.enabled') && config('trafficstars.center_native'))
         <!-- Center Ad Zone (TrafficStars) -->
         <div class="my-6 sm:my-8 rounded-2xl bg-[#0e0e12] border border-zinc-800/70 p-3 sm:p-4 flex flex-col items-center justify-center overflow-hidden">
-            {!! config('trafficstars.center_native') ?: '<!-- Paste TrafficStars native/banner ad code in config/trafficstars.php (center_native) -->' !!}
+            {!! config('trafficstars.center_native') !!}
         </div>
         @endif
 

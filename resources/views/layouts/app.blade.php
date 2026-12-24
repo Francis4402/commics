@@ -170,10 +170,10 @@
     @endif
 
     <!-- Top Banner Ad Zone (TrafficStars) -->
-    @if(config('trafficstars.enabled'))
+    @if(config('trafficstars.enabled') && config('trafficstars.top_banner'))
     <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-3 flex justify-center">
         <div class="w-full max-w-[728px] min-h-[50px] sm:min-h-[90px] flex items-center justify-center overflow-hidden rounded-xl bg-[#0e0e12] border border-zinc-800/60">
-            {!! config('trafficstars.top_banner') ?: '<!-- Paste TrafficStars top banner ad code in config/trafficstars.php (top_banner) -->' !!}
+            {!! config('trafficstars.top_banner') !!}
         </div>
     </div>
     @endif
@@ -181,10 +181,10 @@
     <!-- Main Content Area with Left Sidebar & Right Sidebar -->
     <div class="flex-1 w-full max-w-[1680px] mx-auto flex justify-center gap-4 px-2 sm:px-4">
         <!-- Left Sidebar Ad (TrafficStars) -->
-        @if(config('trafficstars.enabled'))
+        @if(config('trafficstars.enabled') && config('trafficstars.left_sidebar'))
         <aside class="hidden 2xl:flex flex-col items-center shrink-0 w-[160px] pt-6">
             <div class="sticky top-20 w-[160px] min-h-[600px] flex items-start justify-center rounded-xl bg-[#0e0e12] border border-zinc-800/60 overflow-hidden">
-                {!! config('trafficstars.left_sidebar') ?: '<!-- Paste TrafficStars left sidebar ad code in config/trafficstars.php (left_sidebar) -->' !!}
+                {!! config('trafficstars.left_sidebar') !!}
             </div>
         </aside>
         @endif
@@ -194,11 +194,13 @@
         </main>
 
         <!-- Right Sidebar Ad (TrafficStars) -->
-        @if(config('trafficstars.enabled'))
+        @if(config('trafficstars.enabled') && (config('trafficstars.right_sidebar') || config('trafficstars.video_inpage')))
         <aside class="hidden xl:flex flex-col items-center gap-4 shrink-0 w-[300px] pt-6">
+            @if(config('trafficstars.right_sidebar'))
             <div class="sticky top-20 w-[300px] min-h-[250px] flex items-center justify-center rounded-xl bg-[#0e0e12] border border-zinc-800/60 overflow-hidden">
-                {!! config('trafficstars.right_sidebar') ?: '<!-- Paste TrafficStars right sidebar ad code in config/trafficstars.php (right_sidebar) -->' !!}
+                {!! config('trafficstars.right_sidebar') !!}
             </div>
+            @endif
             @if(config('trafficstars.video_inpage'))
             <div class="sticky top-[340px] w-[300px] min-h-[250px] flex items-center justify-center rounded-xl bg-[#0e0e12] border border-zinc-800/60 overflow-hidden">
                 {!! config('trafficstars.video_inpage') !!}
