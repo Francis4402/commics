@@ -231,10 +231,10 @@
             @endforeach
         </div>
 
-        @if(config('trafficstars.enabled') && config('trafficstars.center_native'))
-        <!-- Center Ad Zone (TrafficStars) -->
+        @if(config('juicyads.enabled') && config('juicyads.center_native'))
+        <!-- Center Ad Zone (JuicyAds Native) -->
         <div class="my-6 sm:my-8 rounded-2xl bg-[#0e0e12] border border-zinc-800/70 p-3 sm:p-4 flex flex-col items-center justify-center overflow-hidden">
-            {!! config('trafficstars.center_native') !!}
+            {!! config('juicyads.center_native') !!}
         </div>
         @endif
 

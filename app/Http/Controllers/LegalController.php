@@ -31,7 +31,7 @@ class LegalController extends Controller
             'pageBody' => '
                 <p><strong>HComicx</strong> (hcomix.cc) values your privacy. We do not require user registration or collect personal account profiles to browse or read.</p>
                 <h2 class="text-lg font-bold text-white pt-2">Cookies &amp; Third-Party Advertising</h2>
-                <p>We use essential session cookies for site functionality and partner with third-party adult advertising networks (such as ExoClick and TrafficStars) that may use cookies, local storage, or anonymous identifiers to serve relevant ads and enforce frequency capping.</p>
+                <p>We use essential session cookies for site functionality and partner with third-party adult advertising networks (such as JuicyAds) that may use cookies, local storage, or anonymous identifiers to serve relevant ads and enforce frequency capping.</p>
                 <h2 class="text-lg font-bold text-white pt-2">Server Logs</h2>
                 <p>Standard web server and CDN logs (IP address, user-agent, requested URL) are processed temporarily for security, DDoS mitigation, and performance monitoring.</p>
                 <p>For privacy inquiries, contact <a href="mailto:francism4402@gmail.com" class="text-rose-400 hover:text-rose-300 underline">francism4402@gmail.com</a>.</p>

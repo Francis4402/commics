@@ -49,8 +49,8 @@
     <script type="application/ld+json">
     {!! json_encode($websiteSchema, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}
     </script>
-    @if(config('trafficstars.enabled') && config('trafficstars.head_code'))
-        {!! config('trafficstars.head_code') !!}
+    @if(config('juicyads.enabled') && config('juicyads.head_code'))
+        {!! config('juicyads.head_code') !!}
     @endif
     @stack('head')
     <!-- Preconnects for Faster Mobile Load -->
@@ -151,22 +151,29 @@
         </div>
     @endif
 
-    <!-- Top Banner Ad Zone (TrafficStars) -->
-    @if(config('trafficstars.enabled') && config('trafficstars.top_banner'))
+    <!-- Top Banner Ad Zone (JuicyAds) -->
+    @if(config('juicyads.enabled') && (config('juicyads.top_banner') || config('juicyads.mobile_banner')))
     <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-3 flex justify-center">
-        <div class="w-full max-w-[728px] min-h-[50px] sm:min-h-[90px] flex items-center justify-center overflow-hidden rounded-xl bg-[#0e0e12] border border-zinc-800/60">
-            {!! config('trafficstars.top_banner') !!}
+        @if(config('juicyads.top_banner'))
+        <div class="hidden sm:flex w-full max-w-[728px] min-h-[90px] items-center justify-center overflow-hidden rounded-xl bg-[#0e0e12] border border-zinc-800/60">
+            {!! config('juicyads.top_banner') !!}
         </div>
+        @endif
+        @if(config('juicyads.mobile_banner'))
+        <div class="flex sm:hidden w-full max-w-[320px] min-h-[50px] items-center justify-center overflow-hidden rounded-xl bg-[#0e0e12] border border-zinc-800/60">
+            {!! config('juicyads.mobile_banner') !!}
+        </div>
+        @endif
     </div>
     @endif
 
     <!-- Main Content Area with Left Sidebar & Right Sidebar -->
     <div class="flex-1 w-full max-w-[1680px] mx-auto flex justify-center gap-4 px-2 sm:px-4">
-        <!-- Left Sidebar Ad (TrafficStars) -->
-        @if(config('trafficstars.enabled') && config('trafficstars.left_sidebar'))
+        <!-- Left Sidebar Ad (JuicyAds 160x600) -->
+        @if(config('juicyads.enabled') && config('juicyads.left_sidebar'))
         <aside class="hidden 2xl:flex flex-col items-center shrink-0 w-[160px] pt-6">
             <div class="sticky top-20 w-[160px] min-h-[600px] flex items-start justify-center rounded-xl bg-[#0e0e12] border border-zinc-800/60 overflow-hidden">
-                {!! config('trafficstars.left_sidebar') !!}
+                {!! config('juicyads.left_sidebar') !!}
             </div>
         </aside>
         @endif
@@ -175,41 +182,34 @@
             @yield('content')
         </main>
 
-        <!-- Right Sidebar Ad (TrafficStars) -->
-        @if(config('trafficstars.enabled') && (config('trafficstars.right_sidebar') || config('trafficstars.video_inpage')))
+        <!-- Right Sidebar Ad (JuicyAds 300x250) -->
+        @if(config('juicyads.enabled') && config('juicyads.right_sidebar'))
         <aside class="hidden xl:flex flex-col items-center gap-4 shrink-0 w-[300px] pt-6">
-            @if(config('trafficstars.right_sidebar'))
             <div class="sticky top-20 w-[300px] min-h-[250px] flex items-center justify-center rounded-xl bg-[#0e0e12] border border-zinc-800/60 overflow-hidden">
-                {!! config('trafficstars.right_sidebar') !!}
+                {!! config('juicyads.right_sidebar') !!}
             </div>
-            @endif
-            @if(config('trafficstars.video_inpage'))
-            <div class="sticky top-[340px] w-[300px] min-h-[250px] flex items-center justify-center rounded-xl bg-[#0e0e12] border border-zinc-800/60 overflow-hidden">
-                {!! config('trafficstars.video_inpage') !!}
-            </div>
-            @endif
         </aside>
         @endif
     </div>
 
-    @if(config('trafficstars.enabled') && config('trafficstars.bottom_banner'))
-    <!-- Bottom Banner Ad Zone (TrafficStars) -->
+    @if(config('juicyads.enabled') && config('juicyads.bottom_banner'))
+    <!-- Bottom Banner Ad Zone (JuicyAds) -->
     <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pb-2 flex justify-center">
         <div class="w-full max-w-[728px] min-h-[50px] sm:min-h-[90px] flex items-center justify-center overflow-hidden rounded-xl bg-[#0e0e12] border border-zinc-800/60">
-            {!! config('trafficstars.bottom_banner') !!}
+            {!! config('juicyads.bottom_banner') !!}
         </div>
     </div>
     @endif
 
-    @if(config('trafficstars.enabled') && config('trafficstars.video_bottom_right'))
-    <!-- Bottom Right Video Ad (TrafficStars) -->
-    <div id="tsBottomRightVideo" class="fixed bottom-4 right-3 z-40 w-[280px] sm:w-[320px] rounded-xl bg-[#121216]/95 border border-zinc-800 shadow-2xl overflow-hidden backdrop-blur-md">
+    @if(config('juicyads.enabled') && config('juicyads.float_bottom_right'))
+    <!-- Bottom Right Layer/Float Ad (JuicyAds 300x250) -->
+    <div id="juicyBottomRightFloat" class="fixed bottom-4 right-3 z-40 w-[300px] rounded-xl bg-[#121216]/95 border border-zinc-800 shadow-2xl overflow-hidden backdrop-blur-md">
         <div class="flex items-center justify-between px-2.5 py-1 bg-zinc-900/90 border-b border-zinc-800/80">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Sponsored Video</span>
-            <button type="button" onclick="document.getElementById('tsBottomRightVideo').remove()" class="text-zinc-400 hover:text-white text-xs px-1" aria-label="Close ad">&times;</button>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Sponsored</span>
+            <button type="button" onclick="document.getElementById('juicyBottomRightFloat').remove()" class="text-zinc-400 hover:text-white text-xs px-1" aria-label="Close ad">&times;</button>
         </div>
-        <div class="p-1 flex items-center justify-center min-h-[160px]">
-            {!! config('trafficstars.video_bottom_right') !!}
+        <div class="p-1 flex items-center justify-center min-h-[250px]">
+            {!! config('juicyads.float_bottom_right') !!}
         </div>
     </div>
     @endif
@@ -278,12 +278,12 @@
         })();
     </script>
 
-    @if(config('trafficstars.enabled') && config('trafficstars.popup'))
-        {!! config('trafficstars.popup') !!}
+    @if(config('juicyads.enabled') && config('juicyads.popunder'))
+        {!! config('juicyads.popunder') !!}
     @endif
 
-    @if(config('trafficstars.enabled') && config('trafficstars.body_code'))
-        {!! config('trafficstars.body_code') !!}
+    @if(config('juicyads.enabled') && config('juicyads.body_code'))
+        {!! config('juicyads.body_code') !!}
     @endif
 
     @stack('scripts')

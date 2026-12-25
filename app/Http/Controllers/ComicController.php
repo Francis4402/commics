@@ -51,25 +51,6 @@ class ComicController extends Controller
     }
 
     /**
-     * Ads.txt for ad network verification/authorization (TrafficStars provides lines when configured).
-     */
-    public function adsTxt()
-    {
-        $content = trim((string) config('trafficstars.ads_txt', ''));
-        if ($content === '') {
-            return response("# ads.txt not configured\n", 200, [
-                'Content-Type' => 'text/plain; charset=UTF-8',
-                'Cache-Control' => 'public, max-age=3600',
-            ]);
-        }
-
-        return response($content . "\n", 200, [
-            'Content-Type' => 'text/plain; charset=UTF-8',
-            'Cache-Control' => 'public, max-age=3600',
-        ]);
-    }
-
-    /**
      * XML sitemap for indexable comic URLs.
      * Uses spatie/laravel-sitemap when installed; falls back to safe XML output.
      */
