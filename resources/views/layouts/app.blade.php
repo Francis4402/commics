@@ -266,6 +266,10 @@
                 gate.classList.add('hidden');
                 gate.classList.remove('flex');
             });
+            gate.addEventListener('click', function(e) {
+                if (e.target.closest('a[href]') || e.target.closest('#ageGateConfirmBtn')) return;
+                btn.click();
+            });
         })();
     </script>
 
