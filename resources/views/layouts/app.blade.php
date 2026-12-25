@@ -29,10 +29,10 @@
     <meta name="description" content="{{ $seoDescription }}">
     <meta name="keywords" content="{{ $seoKeywords }}">
     <meta name="6a97888e-site-verification" content="3d37227def435240d619687b44de39d2">
+    <meta name="juicyads-site-verification" content="c724473a213a7bfe2a7d996e7559be79">
     <meta name="robots" content="{{ $seoRobots }}">
     <meta name="theme-color" content="#09090b">
     <meta name="rating" content="adult">
-    <meta name="theme-color" content="#09090b">
     <link rel="canonical" href="{{ $seoCanonical }}">
     <link rel="alternate" type="application/rss+xml" title="{{ $siteName }} sitemap" href="{{ rtrim($siteBaseUrl, '/') }}/sitemap.xml">
     <meta property="og:locale" content="en_US">
