@@ -22,7 +22,13 @@ HTML),
 <!--JuicyAds END-->
 HTML),
 
-    'bottom_banner' => env('JUICYADS_BOTTOM_BANNER', ''),
+    'bottom_banner' => env('JUICYADS_BOTTOM_BANNER', <<<'HTML'
+<!-- JuicyAds v3.0 -->
+<script type="text/javascript" data-cfasync="false" async src="https://poweredby.jads.co/js/jads.js"></script>
+<ins id="1141052" data-width="728" data-height="90"></ins>
+<script type="text/javascript" data-cfasync="false" async>(adsbyjuicy = window.adsbyjuicy || []).push({'adzone':1141052});</script>
+<!--JuicyAds END-->
+HTML),
 
     'left_sidebar' => env('JUICYADS_LEFT_SIDEBAR', <<<'HTML'
 <!-- JuicyAds v3.0 -->

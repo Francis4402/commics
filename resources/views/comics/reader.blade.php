@@ -23,36 +23,23 @@
     <meta name="twitter:title" content="{{ $readerTitle }}">
     <meta name="twitter:description" content="{{ $readerDescription }}">
     @if(!empty($comicSlug))
+    @php
+        $readerBreadcrumb = [
+            "\x40context" => 'https://schema.org',
+            "\x40type" => 'BreadcrumbList',
+            'itemListElement' => [
+                ["\x40type" => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('comic.index')],
+                ["\x40type" => 'ListItem', 'position' => 2, 'name' => $chapter['comic_title'] ?? 'Comic', 'item' => route('comic.show', ['slug' => $comicSlug])],
+                ["\x40type" => 'ListItem', 'position' => 3, 'name' => $chapter['title'] ?? 'Chapter', 'item' => $readerCanonical],
+            ],
+        ];
+    @endphp
     <script type="application/ld+json">
-    {!! json_encode([
-        '@context' => 'https://schema.org',
-        '@type' => 'BreadcrumbList',
-        'itemListElement' => array_values(array_filter([
-            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('comic.index')],
-            ['@type' => 'ListItem', 'position' => 2, 'name' => $chapter['comic_title'] ?? 'Comic', 'item' => route('comic.show', ['slug' => $comicSlug])],
-            ['@type' => 'ListItem', 'position' => 3, 'name' => $chapter['title'] ?? 'Chapter', 'item' => $readerCanonical],
-        ])),
-    ], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}
+    {!! json_encode($readerBreadcrumb, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}
     </script>
     @endif
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        accent: {
-                            500: '#f43f5e',
-                            600: '#e11d48',
-                            700: '#be123c',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Compiled Production Tailwind CSS -->
+    @vite(['resources/css/app.css'])
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Google Font Plus Jakarta Sans -->
@@ -394,6 +381,22 @@
             </div>
         @endif
 
+        @if(config('juicyads.enabled') && config('juicyads.center_native'))
+        <div class="w-full max-w-4xl mx-auto my-6 px-2 flex justify-center">
+            <div class="w-full rounded-2xl bg-[#0e0e12] border border-zinc-800/70 p-3 flex justify-center overflow-hidden">
+                {!! config('juicyads.center_native') !!}
+            </div>
+        </div>
+        @endif
+
+        @if(config('juicyads.enabled') && config('juicyads.bottom_banner'))
+        <div class="w-full max-w-4xl mx-auto mb-6 px-2 flex justify-center">
+            <div class="w-full max-w-[728px] min-h-[50px] sm:min-h-[90px] flex items-center justify-center overflow-hidden rounded-xl bg-[#0e0e12] border border-zinc-800/60">
+                {!! config('juicyads.bottom_banner') !!}
+            </div>
+        </div>
+        @endif
+
     </main>
 
     <!-- Floating Back to Top Button -->
@@ -620,5 +623,11 @@
             }
         }
     </script>
+    @if(config('juicyads.enabled') && config('juicyads.float_bottom_right'))
+        {!! config('juicyads.float_bottom_right') !!}
+    @endif
+    @if(config('juicyads.enabled') && config('juicyads.popunder'))
+        {!! config('juicyads.popunder') !!}
+    @endif
 </body>
 </html>

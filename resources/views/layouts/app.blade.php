@@ -169,9 +169,9 @@
 
     <!-- Main Content Area with Left Sidebar & Right Sidebar -->
     <div class="flex-1 w-full max-w-[1680px] mx-auto flex justify-center gap-4 px-2 sm:px-4">
-        <!-- Left Sidebar Ad (JuicyAds 160x600) -->
+        <!-- Zone 5: Left Sidebar Ad (JuicyAds 160x600) -->
         @if(config('juicyads.enabled') && config('juicyads.left_sidebar'))
-        <aside class="hidden 2xl:flex flex-col items-center shrink-0 w-[160px] pt-6">
+        <aside class="hidden lg:flex flex-col items-center shrink-0 w-[160px] pt-6">
             <div class="sticky top-20 w-[160px] min-h-[600px] flex items-start justify-center rounded-xl bg-[#0e0e12] border border-zinc-800/60 overflow-hidden">
                 {!! config('juicyads.left_sidebar') !!}
             </div>
@@ -184,7 +184,7 @@
 
         <!-- Right Sidebar Ad (JuicyAds 300x250) -->
         @if(config('juicyads.enabled') && config('juicyads.right_sidebar'))
-        <aside class="hidden xl:flex flex-col items-center gap-4 shrink-0 w-[300px] pt-6">
+        <aside class="hidden lg:flex flex-col items-center gap-4 shrink-0 w-[300px] pt-6">
             <div class="sticky top-20 w-[300px] min-h-[250px] flex items-center justify-center rounded-xl bg-[#0e0e12] border border-zinc-800/60 overflow-hidden">
                 {!! config('juicyads.right_sidebar') !!}
             </div>

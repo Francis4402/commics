@@ -145,8 +145,20 @@
 
     <!-- Comics Grid (Fast, High-Readability Cards with Optimized Loading) -->
     @if(!empty($comics) && count($comics) > 0)
+        <!-- Comics Grid (First 12 Cards) -->
         <div id="comicsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-5">
             @foreach($comics as $comic)
+                @if($loop->index === 12 && config('juicyads.enabled') && config('juicyads.center_native'))
+        </div>
+
+        <!-- Center Zone: Mid-Grid Native Ad (JuicyAds 1141056 - Best Direct Buy Position) -->
+        <div class="my-6 sm:my-8 rounded-2xl bg-[#0e0e12] border border-zinc-800/70 p-3 sm:p-4 flex flex-col items-center justify-center overflow-hidden">
+            {!! config('juicyads.center_native') !!}
+        </div>
+
+        <!-- Comics Grid (Remaining Cards) -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-5">
+                @endif
                 @php
                     $comicCategories = array_map('strtolower', $comic['categories'] ?? ['All']);
                     $catJson = json_encode($comicCategories);
@@ -231,7 +243,7 @@
             @endforeach
         </div>
 
-        @if(config('juicyads.enabled') && config('juicyads.center_native'))
+        @if(count($comics) <= 12 && config('juicyads.enabled') && config('juicyads.center_native'))
         <!-- Center Ad Zone (JuicyAds Native) -->
         <div class="my-6 sm:my-8 rounded-2xl bg-[#0e0e12] border border-zinc-800/70 p-3 sm:p-4 flex flex-col items-center justify-center overflow-hidden">
             {!! config('juicyads.center_native') !!}
