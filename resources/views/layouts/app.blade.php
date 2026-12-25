@@ -202,16 +202,7 @@
     @endif
 
     @if(config('juicyads.enabled') && config('juicyads.float_bottom_right'))
-    <!-- Bottom Right Layer/Float Ad (JuicyAds 300x250) -->
-    <div id="juicyBottomRightFloat" class="fixed bottom-4 right-3 z-40 w-[300px] rounded-xl bg-[#121216]/95 border border-zinc-800 shadow-2xl overflow-hidden backdrop-blur-md">
-        <div class="flex items-center justify-between px-2.5 py-1 bg-zinc-900/90 border-b border-zinc-800/80">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Sponsored</span>
-            <button type="button" onclick="document.getElementById('juicyBottomRightFloat').remove()" class="text-zinc-400 hover:text-white text-xs px-1" aria-label="Close ad">&times;</button>
-        </div>
-        <div class="p-1 flex items-center justify-center min-h-[250px]">
-            {!! config('juicyads.float_bottom_right') !!}
-        </div>
-    </div>
+        {!! config('juicyads.float_bottom_right') !!}
     @endif
 
     <!-- Footer (Pitch Dark, Clean) -->
