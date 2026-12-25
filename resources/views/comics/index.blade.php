@@ -37,6 +37,16 @@
 @section('content')
 <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
 
+    <!-- Semantic SEO H1 Header -->
+    <div class="mb-4 sm:mb-5">
+        <h1 class="text-lg sm:text-2xl font-black text-white tracking-tight leading-snug">
+            Read Hentai Comics, Manhwa 18+ &amp; Adult Manga Online Free
+        </h1>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1">
+            Fast OLED dark-mode reader for uncensored manhwa, colored webtoons, and English doujinshi with no sign-up.
+        </p>
+    </div>
+
     <!-- Categories Navigation Bar (Crisp, High-Readability Pills) -->
     <div class="mb-5 sm:mb-7">
         <div class="flex items-center justify-between gap-3 mb-3">
@@ -157,7 +167,9 @@
                     <!-- Comic Cover Poster with Skeleton Placeholder bg -->
                     <a href="{{ $comicRoute }}" class="relative aspect-[2/3] w-full overflow-hidden bg-[#18181f] block">
                         <img src="{{ $imgSrc }}" 
-                             alt="{{ $comic['title'] }}" 
+                             alt="{{ $comic['title'] }} - Read Manhwa 18+ & Hentai Comic Online" 
+                             width="240"
+                             height="360"
                              loading="{{ $loop->index < 4 ? 'eager' : 'lazy' }}"
                              fetchpriority="{{ $loop->index < 2 ? 'high' : 'auto' }}"
                              decoding="async"
@@ -225,6 +237,18 @@
             {!! config('trafficstars.center_native') !!}
         </div>
         @endif
+
+        <!-- SEO Discovery Summary (Recent Search Keywords) -->
+        <section class="mt-8 sm:mt-10 rounded-2xl bg-[#0e0e12] border border-zinc-800/70 p-4 sm:p-6 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            <h2 class="text-sm sm:text-base font-extrabold text-zinc-200 mb-2">
+                About {{ config('app.name', 'HComicx') }} — Free Manhwa 18+, Hentai Manga &amp; Webtoon Aggregator
+            </h2>
+            <p>
+                {{ config('app.name', 'HComicx') }} lets you <strong>read manhwa 18+ online free</strong> with zero sign-up in a mobile-first, pitch-black OLED dark-mode reader.
+                Explore daily updated <strong>uncensored manhwa</strong>, <strong>colored hentai webtoons</strong>, <strong>adult manga</strong>, <strong>Korean webtoons</strong>,
+                and <strong>English translated doujinshi</strong> across Action, Romance, Fantasy, Harem, and 18+ categories—all in one fast aggregator.
+            </p>
+        </section>
 
         <!-- Front Page Pagination Controls (Pitch Black Dark Theme) -->
         @if(isset($paginator) && $paginator->hasPages())

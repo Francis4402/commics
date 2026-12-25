@@ -282,10 +282,12 @@ class ComicController extends Controller
             $pageComics = array_slice($filteredComics, 0, $perPage);
         }
 
-        // SEO: popular/trending keyword tags (static + from visible comic titles)
+        // SEO: popular/trending recent Google search keyword tags + visible comic titles
         $popularTags = [
-            'hentai comics', 'manhwa 18+', 'adult manga', 'uncensored manhwa', 'doujinshi',
-            'colored webtoon', 'porn comics', 'manga18', '18+ comics online', 'english hentai manga',
+            'read manhwa 18+ online free', 'hentai comics', 'uncensored manhwa', 'colored hentai webtoon',
+            'adult manga reader', 'free manga18', 'korean webtoon 18+', 'english doujinshi',
+            'action manhwa 18+', 'romance manhwa 18+', 'harem webtoon', 'no sign up manhwa',
+            'dark mode comic reader', 'porn comics',
         ];
         foreach (array_slice($allComics, 0, 18) as $c) {
             $t = trim((string) ($c['title'] ?? ''));

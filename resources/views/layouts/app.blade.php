@@ -31,6 +31,8 @@
     <meta name="6a97888e-site-verification" content="3d37227def435240d619687b44de39d2">
     <meta name="robots" content="{{ $seoRobots }}">
     <meta name="theme-color" content="#09090b">
+    <meta name="rating" content="adult">
+    <meta name="theme-color" content="#09090b">
     <link rel="canonical" href="{{ $seoCanonical }}">
     <link rel="alternate" type="application/rss+xml" title="{{ $siteName }} sitemap" href="{{ rtrim($siteBaseUrl, '/') }}/sitemap.xml">
     <meta property="og:locale" content="en_US">
@@ -51,38 +53,18 @@
         {!! config('trafficstars.head_code') !!}
     @endif
     @stack('head')
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        accent: {
-                            500: '#f43f5e',
-                            600: '#e11d48',
-                            700: '#be123c',
-                        },
-                        pure: {
-                            black: '#000000',
-                            950: '#09090b',
-                            900: '#121215',
-                            850: '#18181b',
-                            800: '#27272a',
-                            700: '#3f3f46',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Google Font Plus Jakarta Sans -->
+    <!-- Preconnects for Faster Mobile Load -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Compiled Production Tailwind CSS (Zero Runtime JS Overhead) -->
+    @vite(['resources/css/app.css'])
+    <!-- Non-Blocking Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
+    <!-- Google Font Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
     <style>
         body {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
