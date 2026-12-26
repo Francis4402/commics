@@ -169,30 +169,28 @@
     </div>
     @endif
 
-    <!-- Zone 5: Left Sidebar Ad (Fixed Left Mid-Screen on Desktop >= 1024px) -->
+    <!-- Zone 5: Left Sidebar Ad (Always Visible Mid-Screen Left on Mobile & Desktop) -->
     @if(config('juicyads.enabled') && config('juicyads.left_sidebar'))
-    <aside class="hidden lg:flex fixed top-1/2 -translate-y-1/2 left-2 z-20 flex-col items-center w-[160px]">
+    <aside class="flex fixed top-1/2 -translate-y-1/2 left-0.5 sm:left-2 z-20 flex-col items-center w-[160px] scale-[0.45] sm:scale-100 origin-left">
         <div class="w-[160px] min-h-[600px] flex items-center justify-center rounded-xl bg-[#0e0e12]/95 border border-zinc-800/80 shadow-xl overflow-hidden backdrop-blur-md">
             {!! config('juicyads.left_sidebar') !!}
         </div>
     </aside>
     @endif
 
-    <!-- Right Sidebar Ad (Fixed Right Mid-Screen on Desktop >= 1024px) -->
+    <!-- Right Sidebar Ad (Always Visible Mid-Screen Right on Mobile & Desktop) -->
     @if(config('juicyads.enabled') && config('juicyads.right_sidebar'))
-    <aside class="hidden lg:flex fixed top-1/2 -translate-y-1/2 right-2 z-20 flex-col items-center w-[300px]">
+    <aside class="flex fixed top-1/2 -translate-y-1/2 right-0.5 sm:right-2 z-20 flex-col items-center w-[300px] scale-[0.42] sm:scale-100 origin-right">
         <div class="w-[300px] min-h-[250px] flex items-center justify-center rounded-xl bg-[#0e0e12]/95 border border-zinc-800/80 shadow-xl overflow-hidden backdrop-blur-md">
             {!! config('juicyads.right_sidebar') !!}
         </div>
     </aside>
     @endif
 
-    <!-- Main Content Area (Padded for Fixed Top/Bottom/Side Ads) -->
-    <div class="flex-1 w-full max-w-[1680px] mx-auto pt-[112px] sm:pt-[108px] pb-28 lg:pl-[176px] lg:pr-[316px] px-2 sm:px-4">
-        <main class="w-full min-w-0">
-            @yield('content')
-        </main>
-    </div>
+    <!-- Main Content Area (Original Full Resolution, Padded Only for Top/Bottom Bars) -->
+    <main class="flex-1 w-full pt-[108px] pb-28">
+        @yield('content')
+    </main>
 
     @if(config('juicyads.enabled') && config('juicyads.bottom_banner'))
     <!-- Zone 6: Bottom Banner Ad Zone (Always Visible Fixed Bottom Center) -->
