@@ -151,8 +151,10 @@
                 @if($loop->index === 12 && config('juicyads.enabled') && config('juicyads.center_native'))
         </div>
 
-        <!-- Center Zone: Mid-Grid Native Ad (JuicyAds 1141056 - Best Direct Buy Position) -->
-        <div class="my-6 sm:my-8 rounded-2xl bg-[#0e0e12] border border-zinc-800/70 p-3 sm:p-4 flex flex-col items-center justify-center overflow-x-auto">
+        <!-- Center Zone: Mid-Grid Native Ad (JuicyAds 1141056 - Dismissible) -->
+        <div class="ad-dismissible relative my-6 sm:my-8 rounded-2xl bg-[#0e0e12] border border-zinc-800/70 p-3 sm:p-4 flex flex-col items-center justify-center overflow-x-auto">
+            <button type="button" onclick="this.closest('.ad-dismissible').remove()" aria-label="Hide ad"
+                class="absolute top-1.5 right-1.5 z-10 w-6 h-6 rounded-full bg-zinc-900 hover:bg-rose-600 border border-zinc-700 text-zinc-300 hover:text-white text-xs font-bold flex items-center justify-center shadow transition-colors cursor-pointer">&times;</button>
             {!! config('juicyads.center_native') !!}
         </div>
 

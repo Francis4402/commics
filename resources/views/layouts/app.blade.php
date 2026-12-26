@@ -153,9 +153,11 @@
         </div>
     @endif
 
-    <!-- Top Banner Ad Zone (Always Visible Fixed Top Center) -->
+    <!-- Top Banner Ad Zone (Always Visible Fixed Top Center, Dismissible) -->
     @if(config('juicyads.enabled') && (config('juicyads.top_banner') || config('juicyads.mobile_banner')))
-    <div class="fixed top-14 sm:top-16 left-1/2 -translate-x-1/2 z-30 w-full max-w-[320px] sm:max-w-[728px] px-2 pointer-events-auto">
+    <div class="ad-dismissible fixed top-14 sm:top-16 left-1/2 -translate-x-1/2 z-30 w-full max-w-[320px] sm:max-w-[728px] px-2 pointer-events-auto">
+        <button type="button" onclick="this.closest('.ad-dismissible').remove()" aria-label="Hide ad"
+            class="absolute -top-2 right-0 z-40 w-6 h-6 rounded-full bg-zinc-900 hover:bg-rose-600 border border-zinc-700 text-zinc-300 hover:text-white text-xs font-bold flex items-center justify-center shadow-lg transition-colors cursor-pointer">&times;</button>
         @if(config('juicyads.top_banner'))
         <div class="hidden sm:flex w-full max-w-[728px] min-h-[90px] items-center justify-center overflow-hidden rounded-xl bg-[#0e0e12]/95 border border-zinc-800/80 shadow-xl backdrop-blur-md">
             {!! config('juicyads.top_banner') !!}
@@ -169,18 +171,22 @@
     </div>
     @endif
 
-    <!-- Zone 5: Left Sidebar Ad (Always Visible Mid-Screen Left on Mobile & Desktop) -->
+    <!-- Zone 5: Left Sidebar Ad (Always Visible Mid-Screen Left, Dismissible) -->
     @if(config('juicyads.enabled') && config('juicyads.left_sidebar'))
-    <aside class="flex fixed top-1/2 -translate-y-1/2 left-0.5 sm:left-2 z-20 flex-col items-center w-[160px] scale-[0.45] sm:scale-100 origin-left">
+    <aside class="ad-dismissible flex fixed top-1/2 -translate-y-1/2 left-0.5 sm:left-2 z-20 flex-col items-center w-[160px] scale-[0.45] sm:scale-100 origin-left">
+        <button type="button" onclick="this.closest('.ad-dismissible').remove()" aria-label="Hide ad"
+            class="absolute -top-2.5 -right-2.5 z-30 w-6 h-6 rounded-full bg-zinc-900 hover:bg-rose-600 border border-zinc-700 text-zinc-300 hover:text-white text-xs font-bold flex items-center justify-center shadow-lg transition-colors cursor-pointer">&times;</button>
         <div class="w-[160px] min-h-[600px] flex items-center justify-center rounded-xl bg-[#0e0e12]/95 border border-zinc-800/80 shadow-xl overflow-hidden backdrop-blur-md">
             {!! config('juicyads.left_sidebar') !!}
         </div>
     </aside>
     @endif
 
-    <!-- Right Sidebar Ad (Always Visible Mid-Screen Right on Mobile & Desktop) -->
+    <!-- Right Sidebar Ad (Always Visible Mid-Screen Right, Dismissible) -->
     @if(config('juicyads.enabled') && config('juicyads.right_sidebar'))
-    <aside class="flex fixed top-1/2 -translate-y-1/2 right-0.5 sm:right-2 z-20 flex-col items-center w-[300px] scale-[0.42] sm:scale-100 origin-right">
+    <aside class="ad-dismissible flex fixed top-1/2 -translate-y-1/2 right-0.5 sm:right-2 z-20 flex-col items-center w-[300px] scale-[0.42] sm:scale-100 origin-right">
+        <button type="button" onclick="this.closest('.ad-dismissible').remove()" aria-label="Hide ad"
+            class="absolute -top-2.5 -left-2.5 z-30 w-6 h-6 rounded-full bg-zinc-900 hover:bg-rose-600 border border-zinc-700 text-zinc-300 hover:text-white text-xs font-bold flex items-center justify-center shadow-lg transition-colors cursor-pointer">&times;</button>
         <div class="w-[300px] min-h-[250px] flex items-center justify-center rounded-xl bg-[#0e0e12]/95 border border-zinc-800/80 shadow-xl overflow-hidden backdrop-blur-md">
             {!! config('juicyads.right_sidebar') !!}
         </div>
@@ -193,8 +199,10 @@
     </main>
 
     @if(config('juicyads.enabled') && config('juicyads.bottom_banner'))
-    <!-- Zone 6: Bottom Banner Ad Zone (Always Visible Fixed Bottom Center) -->
-    <div class="fixed bottom-1 left-1/2 -translate-x-1/2 z-30 w-full max-w-[300px] px-2 pointer-events-auto">
+    <!-- Zone 6: Bottom Banner Ad Zone (Always Visible Fixed Bottom Center, Dismissible) -->
+    <div class="ad-dismissible fixed bottom-1 left-1/2 -translate-x-1/2 z-30 w-full max-w-[300px] px-2 pointer-events-auto">
+        <button type="button" onclick="this.closest('.ad-dismissible').remove()" aria-label="Hide ad"
+            class="absolute -top-2 right-0 z-40 w-6 h-6 rounded-full bg-zinc-900 hover:bg-rose-600 border border-zinc-700 text-zinc-300 hover:text-white text-xs font-bold flex items-center justify-center shadow-lg transition-colors cursor-pointer">&times;</button>
         <div class="w-full min-h-[100px] flex items-center justify-center overflow-hidden rounded-xl bg-[#0e0e12]/95 border border-zinc-800/80 shadow-xl backdrop-blur-md">
             {!! config('juicyads.bottom_banner') !!}
         </div>

@@ -210,9 +210,11 @@
     <!-- Reading Container -->
     <main class="flex-1 flex flex-col items-center justify-center py-2 sm:py-4 pb-28 px-0 sm:px-4 w-full">
 
-        <!-- Top Banner Ad Zone (JuicyAds 1141052 Desktop / 1141053 Mobile) -->
+        <!-- Top Banner Ad Zone (JuicyAds 1141052 Desktop / 1141053 Mobile - Dismissible) -->
         @if(config('juicyads.enabled') && (config('juicyads.top_banner') || config('juicyads.mobile_banner')))
-        <div class="w-full max-w-4xl mx-auto mb-3 px-2 flex justify-center">
+        <div class="ad-dismissible relative w-full max-w-4xl mx-auto mb-3 px-2 flex justify-center">
+            <button type="button" onclick="this.closest('.ad-dismissible').remove()" aria-label="Hide ad"
+                class="absolute -top-2 right-2 z-20 w-6 h-6 rounded-full bg-zinc-900 hover:bg-rose-600 border border-zinc-700 text-zinc-300 hover:text-white text-xs font-bold flex items-center justify-center shadow transition-colors cursor-pointer">&times;</button>
             @if(config('juicyads.top_banner'))
             <div class="hidden sm:flex w-full max-w-[728px] min-h-[90px] items-center justify-center overflow-hidden rounded-xl bg-[#0e0e12] border border-zinc-800/60">
                 {!! config('juicyads.top_banner') !!}
@@ -423,8 +425,10 @@
         @endif
 
         @if(config('juicyads.enabled') && config('juicyads.bottom_banner'))
-        <!-- Zone 6: Fixed Bottom Banner Ad Zone (JuicyAds 1141058) -->
-        <div class="fixed bottom-1 left-1/2 -translate-x-1/2 z-30 w-full max-w-[300px] px-2 pointer-events-auto">
+        <!-- Zone 6: Fixed Bottom Banner Ad Zone (JuicyAds 1141058 - Dismissible) -->
+        <div class="ad-dismissible fixed bottom-1 left-1/2 -translate-x-1/2 z-30 w-full max-w-[300px] px-2 pointer-events-auto">
+            <button type="button" onclick="this.closest('.ad-dismissible').remove()" aria-label="Hide ad"
+                class="absolute -top-2 right-0 z-40 w-6 h-6 rounded-full bg-zinc-900 hover:bg-rose-600 border border-zinc-700 text-zinc-300 hover:text-white text-xs font-bold flex items-center justify-center shadow-lg transition-colors cursor-pointer">&times;</button>
             <div class="w-full min-h-[100px] flex items-center justify-center overflow-hidden rounded-xl bg-[#0e0e12]/95 border border-zinc-800/80 shadow-xl backdrop-blur-md">
                 {!! config('juicyads.bottom_banner') !!}
             </div>
