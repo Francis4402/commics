@@ -47,6 +47,17 @@ HTML),
 <script type="text/javascript" data-cfasync="false" async src="https://poweredby.jads.co/js/jfc.js" charset="utf-8"></script>
 HTML),
 
+    // Video Ad: 300x250 in-Video Ads (1141184) + Mobile Companion (1141185)
+    'video_ad' => env('JUICYADS_VIDEO_AD', <<<'HTML'
+<ins id="1141184" data-width="308" data-height="298"></ins>
+<script type="text/javascript" data-cfasync="false" async>(adsbyjuicy = window.adsbyjuicy || []).push({'adzone':1141184});</script>
+HTML),
+
+    'video_ad_mobile' => env('JUICYADS_VIDEO_AD_MOBILE', <<<'HTML'
+<ins id="1141185" data-width="300" data-height="112"></ins>
+<script type="text/javascript" data-cfasync="false" async>(adsbyjuicy = window.adsbyjuicy || []).push({'adzone':1141185});</script>
+HTML),
+
     // Standard PopUnders v3: 100% active on card-grid pages (.comic-card), 75% chance on all other pages
     'popunder' => env('JUICYADS_POPUNDER', <<<'HTML'
 <!-- JuicyAds PopUnders v3 Start -->

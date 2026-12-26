@@ -417,9 +417,28 @@
         @endif
 
         @if(config('juicyads.enabled') && config('juicyads.center_native'))
-        <div class="w-full max-w-4xl mx-auto my-6 px-2 flex justify-center">
-            <div class="w-full rounded-2xl bg-[#0e0e12] border border-zinc-800/70 p-3 flex justify-center overflow-hidden">
+        <div class="ad-dismissible relative w-full max-w-4xl mx-auto my-6 px-2 flex justify-center">
+            <button type="button" onclick="this.closest('.ad-dismissible').remove()" aria-label="Hide ad"
+                class="absolute top-1.5 right-3 z-10 w-6 h-6 rounded-full bg-zinc-900 hover:bg-rose-600 border border-zinc-700 text-zinc-300 hover:text-white text-xs font-bold flex items-center justify-center shadow transition-colors cursor-pointer">&times;</button>
+            <div class="w-full rounded-2xl bg-[#0e0e12] border border-zinc-800/70 p-3 flex justify-center overflow-x-auto">
                 {!! config('juicyads.center_native') !!}
+            </div>
+        </div>
+        @endif
+
+        @if(config('juicyads.enabled') && (config('juicyads.video_ad') || config('juicyads.video_ad_mobile')))
+        <!-- JuicyAds 300x250 in-Video Ad (1141184 Desktop / 1141185 Mobile - Dismissible) -->
+        <div class="ad-dismissible relative w-full max-w-4xl mx-auto mb-6 px-2 flex justify-center">
+            <button type="button" onclick="this.closest('.ad-dismissible').remove()" aria-label="Hide ad"
+                class="absolute top-1.5 right-3 z-10 w-6 h-6 rounded-full bg-zinc-900 hover:bg-rose-600 border border-zinc-700 text-zinc-300 hover:text-white text-xs font-bold flex items-center justify-center shadow transition-colors cursor-pointer">&times;</button>
+            <div class="w-full rounded-2xl bg-[#0e0e12] border border-zinc-800/70 p-3 flex flex-col items-center justify-center overflow-hidden">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-2">Sponsored Video</span>
+                @if(config('juicyads.video_ad'))
+                    <div class="hidden sm:flex justify-center">{!! config('juicyads.video_ad') !!}</div>
+                @endif
+                @if(config('juicyads.video_ad_mobile'))
+                    <div class="flex sm:hidden justify-center">{!! config('juicyads.video_ad_mobile') !!}</div>
+                @endif
             </div>
         </div>
         @endif
