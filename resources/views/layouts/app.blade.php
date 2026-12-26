@@ -57,6 +57,8 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://poweredby.jads.co">
+    <link rel="dns-prefetch" href="https://js.juicyads.com">
     <!-- Compiled Production Tailwind CSS (Zero Runtime JS Overhead) -->
     @vite(['resources/css/app.css'])
     <!-- Non-Blocking Font Awesome Icons -->
