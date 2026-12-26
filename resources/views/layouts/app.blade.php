@@ -193,9 +193,9 @@
     </div>
 
     @if(config('juicyads.enabled') && config('juicyads.bottom_banner'))
-    <!-- Bottom Banner Ad Zone (JuicyAds) -->
-    <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pb-2 flex justify-center">
-        <div class="w-full max-w-[728px] min-h-[50px] sm:min-h-[90px] flex items-center justify-center overflow-hidden rounded-xl bg-[#0e0e12] border border-zinc-800/60">
+    <!-- Zone 6: Bottom Banner Ad Zone (JuicyAds 1141058) -->
+    <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 pb-2 flex justify-center">
+        <div class="w-full max-w-[320px] sm:max-w-[728px] min-h-[100px] flex items-center justify-center overflow-hidden rounded-xl bg-[#0e0e12] border border-zinc-800/60">
             {!! config('juicyads.bottom_banner') !!}
         </div>
     </div>

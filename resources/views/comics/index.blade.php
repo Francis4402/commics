@@ -152,7 +152,7 @@
         </div>
 
         <!-- Center Zone: Mid-Grid Native Ad (JuicyAds 1141056 - Best Direct Buy Position) -->
-        <div class="my-6 sm:my-8 rounded-2xl bg-[#0e0e12] border border-zinc-800/70 p-3 sm:p-4 flex flex-col items-center justify-center overflow-hidden">
+        <div class="my-6 sm:my-8 rounded-2xl bg-[#0e0e12] border border-zinc-800/70 p-3 sm:p-4 flex flex-col items-center justify-center overflow-x-auto">
             {!! config('juicyads.center_native') !!}
         </div>
 

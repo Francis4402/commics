@@ -38,6 +38,9 @@
     {!! json_encode($readerBreadcrumb, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}
     </script>
     @endif
+    @if(config('juicyads.enabled') && config('juicyads.head_code'))
+        {!! config('juicyads.head_code') !!}
+    @endif
     <!-- Compiled Production Tailwind CSS -->
     @vite(['resources/css/app.css'])
     <!-- Font Awesome -->
@@ -198,6 +201,22 @@
 
     <!-- Reading Container -->
     <main class="flex-1 flex flex-col items-center justify-center py-2 sm:py-4 px-0 sm:px-4 w-full">
+
+        <!-- Top Banner Ad Zone (JuicyAds 1141052 Desktop / 1141053 Mobile) -->
+        @if(config('juicyads.enabled') && (config('juicyads.top_banner') || config('juicyads.mobile_banner')))
+        <div class="w-full max-w-4xl mx-auto mb-3 px-2 flex justify-center">
+            @if(config('juicyads.top_banner'))
+            <div class="hidden sm:flex w-full max-w-[728px] min-h-[90px] items-center justify-center overflow-hidden rounded-xl bg-[#0e0e12] border border-zinc-800/60">
+                {!! config('juicyads.top_banner') !!}
+            </div>
+            @endif
+            @if(config('juicyads.mobile_banner'))
+            <div class="flex sm:hidden w-full max-w-[320px] min-h-[100px] items-center justify-center overflow-hidden rounded-xl bg-[#0e0e12] border border-zinc-800/60">
+                {!! config('juicyads.mobile_banner') !!}
+            </div>
+            @endif
+        </div>
+        @endif
         
         @if(!empty($chapter['images']) && count($chapter['images']) > 0)
             
@@ -210,6 +229,12 @@
                 </div>
 
                 @foreach($chapter['images'] as $index => $imageUrl)
+                    @if($index === 4 && config('juicyads.enabled') && config('juicyads.right_sidebar'))
+                        <!-- Mid-Chapter High-Impression 300x250 Ad (JuicyAds 1141055) -->
+                        <div class="w-full max-w-[320px] mx-auto my-5 p-2 rounded-xl bg-[#0e0e12] border border-zinc-800/70 flex justify-center overflow-hidden">
+                            {!! config('juicyads.right_sidebar') !!}
+                        </div>
+                    @endif
                     @php
                         $pageNumber = $index + 1;
                         $proxyUrl = route('comic.proxy', ['url' => $imageUrl, 'referer' => $chapterUrl]);
