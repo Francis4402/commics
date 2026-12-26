@@ -169,18 +169,18 @@
     </div>
     @endif
 
-    <!-- Zone 5: Left Sidebar Ad (Always Visible Mid-Screen Left on Tablet/Desktop >= 768px) -->
+    <!-- Zone 5: Left Sidebar Ad (Fixed Left Mid-Screen on Desktop >= 1024px) -->
     @if(config('juicyads.enabled') && config('juicyads.left_sidebar'))
-    <aside class="hidden md:flex fixed top-1/2 -translate-y-1/2 left-1 lg:left-2 z-20 flex-col items-center w-[160px] md:scale-75 lg:scale-100 origin-left">
+    <aside class="hidden lg:flex fixed top-1/2 -translate-y-1/2 left-2 z-20 flex-col items-center w-[160px]">
         <div class="w-[160px] min-h-[600px] flex items-center justify-center rounded-xl bg-[#0e0e12]/95 border border-zinc-800/80 shadow-xl overflow-hidden backdrop-blur-md">
             {!! config('juicyads.left_sidebar') !!}
         </div>
     </aside>
     @endif
 
-    <!-- Right Sidebar Ad (Always Visible Mid-Screen Right on Tablet/Desktop >= 768px) -->
+    <!-- Right Sidebar Ad (Fixed Right Mid-Screen on Desktop >= 1024px) -->
     @if(config('juicyads.enabled') && config('juicyads.right_sidebar'))
-    <aside class="hidden md:flex fixed top-1/2 -translate-y-1/2 right-1 lg:right-2 z-20 flex-col items-center w-[300px] md:scale-75 lg:scale-100 origin-right">
+    <aside class="hidden lg:flex fixed top-1/2 -translate-y-1/2 right-2 z-20 flex-col items-center w-[300px]">
         <div class="w-[300px] min-h-[250px] flex items-center justify-center rounded-xl bg-[#0e0e12]/95 border border-zinc-800/80 shadow-xl overflow-hidden backdrop-blur-md">
             {!! config('juicyads.right_sidebar') !!}
         </div>
@@ -188,7 +188,7 @@
     @endif
 
     <!-- Main Content Area (Padded for Fixed Top/Bottom/Side Ads) -->
-    <div class="flex-1 w-full max-w-[1680px] mx-auto pt-[112px] sm:pt-[108px] pb-28 md:pl-[130px] md:pr-[234px] lg:pl-[176px] lg:pr-[316px] px-2 sm:px-4">
+    <div class="flex-1 w-full max-w-[1680px] mx-auto pt-[112px] sm:pt-[108px] pb-28 lg:pl-[176px] lg:pr-[316px] px-2 sm:px-4">
         <main class="w-full min-w-0">
             @yield('content')
         </main>
