@@ -47,10 +47,22 @@ HTML),
 <script type="text/javascript" data-cfasync="false" async src="https://poweredby.jads.co/js/jfc.js" charset="utf-8"></script>
 HTML),
 
-    // Standard PopUnders v3 (triggers on card/link clicks, non-blocking)
+    // Standard PopUnders v3: 100% active on card-grid pages (.comic-card), 75% chance on all other pages
     'popunder' => env('JUICYADS_POPUNDER', <<<'HTML'
 <!-- JuicyAds PopUnders v3 Start -->
-<script type="text/javascript" data-cfasync="false" defer src="https://js.juicyads.com/jp.php?c=4474z213y254u4r2p2f423a4a4&u=https%3A%2F%2Fwww.juicyads.rocks"></script>
+<script type="text/javascript">
+(function() {
+    var hasCards = !!document.querySelector('.comic-card');
+    var allowPopunder = hasCards || (Math.random() < 0.75);
+    if (!allowPopunder) return;
+    var s = document.createElement('script');
+    s.type = 'text/javascript';
+    s.async = true;
+    s.setAttribute('data-cfasync', 'false');
+    s.src = 'https://js.juicyads.com/jp.php?c=4474z213y254u4r2p2f423a4a4&u=https%3A%2F%2Fwww.juicyads.rocks';
+    document.body.appendChild(s);
+})();
+</script>
 <!-- JuicyAds PopUnders v3 End -->
 HTML),
 ];
