@@ -200,7 +200,7 @@
     </header>
 
     <!-- Reading Container -->
-    <main class="flex-1 flex flex-col items-center justify-center py-2 sm:py-4 px-0 sm:px-4 w-full">
+    <main class="flex-1 flex flex-col items-center justify-center py-2 sm:py-4 pb-28 px-0 sm:px-4 w-full">
 
         <!-- Top Banner Ad Zone (JuicyAds 1141052 Desktop / 1141053 Mobile) -->
         @if(config('juicyads.enabled') && (config('juicyads.top_banner') || config('juicyads.mobile_banner')))
@@ -415,8 +415,9 @@
         @endif
 
         @if(config('juicyads.enabled') && config('juicyads.bottom_banner'))
-        <div class="w-full max-w-4xl mx-auto mb-6 px-2 flex justify-center">
-            <div class="w-full max-w-[728px] min-h-[50px] sm:min-h-[90px] flex items-center justify-center overflow-hidden rounded-xl bg-[#0e0e12] border border-zinc-800/60">
+        <!-- Zone 6: Fixed Bottom Banner Ad Zone (JuicyAds 1141058) -->
+        <div class="fixed bottom-1 left-1/2 -translate-x-1/2 z-30 w-full max-w-[300px] px-2 pointer-events-auto">
+            <div class="w-full min-h-[100px] flex items-center justify-center overflow-hidden rounded-xl bg-[#0e0e12]/95 border border-zinc-800/80 shadow-xl backdrop-blur-md">
                 {!! config('juicyads.bottom_banner') !!}
             </div>
         </div>

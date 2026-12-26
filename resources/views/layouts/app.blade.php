@@ -151,51 +151,51 @@
         </div>
     @endif
 
-    <!-- Top Banner Ad Zone (JuicyAds) -->
+    <!-- Top Banner Ad Zone (Always Visible Fixed Top Center) -->
     @if(config('juicyads.enabled') && (config('juicyads.top_banner') || config('juicyads.mobile_banner')))
-    <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-3 flex justify-center">
+    <div class="fixed top-14 sm:top-16 left-1/2 -translate-x-1/2 z-30 w-full max-w-[320px] sm:max-w-[728px] px-2 pointer-events-auto">
         @if(config('juicyads.top_banner'))
-        <div class="hidden sm:flex w-full max-w-[728px] min-h-[90px] items-center justify-center overflow-hidden rounded-xl bg-[#0e0e12] border border-zinc-800/60">
+        <div class="hidden sm:flex w-full max-w-[728px] min-h-[90px] items-center justify-center overflow-hidden rounded-xl bg-[#0e0e12]/95 border border-zinc-800/80 shadow-xl backdrop-blur-md">
             {!! config('juicyads.top_banner') !!}
         </div>
         @endif
         @if(config('juicyads.mobile_banner'))
-        <div class="flex sm:hidden w-full max-w-[320px] min-h-[50px] items-center justify-center overflow-hidden rounded-xl bg-[#0e0e12] border border-zinc-800/60">
+        <div class="flex sm:hidden w-full max-w-[300px] mx-auto min-h-[100px] items-center justify-center overflow-hidden rounded-xl bg-[#0e0e12]/95 border border-zinc-800/80 shadow-xl backdrop-blur-md">
             {!! config('juicyads.mobile_banner') !!}
         </div>
         @endif
     </div>
     @endif
 
-    <!-- Main Content Area with Left Sidebar & Right Sidebar -->
-    <div class="flex-1 w-full max-w-[1680px] mx-auto flex justify-center gap-4 px-2 sm:px-4">
-        <!-- Zone 5: Left Sidebar Ad (JuicyAds 160x600) -->
-        @if(config('juicyads.enabled') && config('juicyads.left_sidebar'))
-        <aside class="hidden lg:flex flex-col items-center shrink-0 w-[160px] pt-6">
-            <div class="sticky top-20 w-[160px] min-h-[600px] flex items-start justify-center rounded-xl bg-[#0e0e12] border border-zinc-800/60 overflow-hidden">
-                {!! config('juicyads.left_sidebar') !!}
-            </div>
-        </aside>
-        @endif
+    <!-- Zone 5: Left Sidebar Ad (Always Visible Fixed Left on Desktop) -->
+    @if(config('juicyads.enabled') && config('juicyads.left_sidebar'))
+    <aside class="hidden lg:flex fixed top-[170px] left-2 z-20 flex-col items-center w-[160px]">
+        <div class="w-[160px] min-h-[600px] flex items-start justify-center rounded-xl bg-[#0e0e12]/95 border border-zinc-800/80 shadow-xl overflow-hidden backdrop-blur-md">
+            {!! config('juicyads.left_sidebar') !!}
+        </div>
+    </aside>
+    @endif
 
-        <main class="flex-1 min-w-0">
+    <!-- Right Sidebar Ad (Always Visible Fixed Right on Desktop) -->
+    @if(config('juicyads.enabled') && config('juicyads.right_sidebar'))
+    <aside class="hidden lg:flex fixed top-[170px] right-2 z-20 flex-col items-center w-[300px]">
+        <div class="w-[300px] min-h-[250px] flex items-center justify-center rounded-xl bg-[#0e0e12]/95 border border-zinc-800/80 shadow-xl overflow-hidden backdrop-blur-md">
+            {!! config('juicyads.right_sidebar') !!}
+        </div>
+    </aside>
+    @endif
+
+    <!-- Main Content Area (Padded for Fixed Top/Bottom/Side Ads) -->
+    <div class="flex-1 w-full max-w-[1680px] mx-auto pt-[112px] sm:pt-[108px] pb-28 lg:pl-[176px] lg:pr-[316px] px-2 sm:px-4">
+        <main class="w-full min-w-0">
             @yield('content')
         </main>
-
-        <!-- Right Sidebar Ad (JuicyAds 300x250) -->
-        @if(config('juicyads.enabled') && config('juicyads.right_sidebar'))
-        <aside class="hidden lg:flex flex-col items-center gap-4 shrink-0 w-[300px] pt-6">
-            <div class="sticky top-20 w-[300px] min-h-[250px] flex items-center justify-center rounded-xl bg-[#0e0e12] border border-zinc-800/60 overflow-hidden">
-                {!! config('juicyads.right_sidebar') !!}
-            </div>
-        </aside>
-        @endif
     </div>
 
     @if(config('juicyads.enabled') && config('juicyads.bottom_banner'))
-    <!-- Zone 6: Bottom Banner Ad Zone (JuicyAds 1141058) -->
-    <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 pb-2 flex justify-center">
-        <div class="w-full max-w-[320px] sm:max-w-[728px] min-h-[100px] flex items-center justify-center overflow-hidden rounded-xl bg-[#0e0e12] border border-zinc-800/60">
+    <!-- Zone 6: Bottom Banner Ad Zone (Always Visible Fixed Bottom Center) -->
+    <div class="fixed bottom-1 left-1/2 -translate-x-1/2 z-30 w-full max-w-[300px] px-2 pointer-events-auto">
+        <div class="w-full min-h-[100px] flex items-center justify-center overflow-hidden rounded-xl bg-[#0e0e12]/95 border border-zinc-800/80 shadow-xl backdrop-blur-md">
             {!! config('juicyads.bottom_banner') !!}
         </div>
     </div>

@@ -47,11 +47,10 @@ HTML),
 <script type="text/javascript" src="https://poweredby.jads.co/js/jfc.js" charset="utf-8"></script>
 HTML),
 
-    // Friendly PopUnders v3.2P
+    // Standard PopUnders v3 (triggers on card/link clicks)
     'popunder' => env('JUICYADS_POPUNDER', <<<'HTML'
-<script type="text/javascript">
-var juicy_tags = ['a', 'img'];
-</script>
+<!-- JuicyAds PopUnders v3 Start -->
 <script type="text/javascript" src="https://js.juicyads.com/jp.php?c=4474z213y254u4r2p2f423a4a4&u=https%3A%2F%2Fwww.juicyads.rocks"></script>
+<!-- JuicyAds PopUnders v3 End -->
 HTML),
 ];
