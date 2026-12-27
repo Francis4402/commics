@@ -235,52 +235,6 @@
         </div>
     </footer>
 
-    <!-- 18+ Age Verification Gate (Skipped for Search Crawlers) -->
-    <div id="ageGateModal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/95 backdrop-blur-md p-4">
-        <div class="w-full max-w-md rounded-2xl bg-[#111115] border border-zinc-800 p-6 sm:p-8 text-center shadow-2xl">
-            <div class="w-12 h-12 rounded-2xl bg-rose-600/20 border border-rose-500/40 text-rose-500 flex items-center justify-center mx-auto mb-4 text-lg font-black">
-                18+
-            </div>
-            <h2 class="text-xl font-black text-white mb-2">Adults Only (18+)</h2>
-            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-6">
-                <strong class="text-zinc-200">HComicx</strong> contains adult-oriented comics, manhwa, and manga. By entering, you confirm you are at least 18 years old and agree to our
-                <a href="{{ route('legal.terms') }}" class="text-rose-400 underline">Terms</a> and
-                <a href="{{ route('legal.privacy') }}" class="text-rose-400 underline">Privacy Policy</a>.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-2.5">
-                <button id="ageGateConfirmBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-extrabold transition-colors shadow-lg">
-                    I am 18+ — Enter
-                </button>
-                <a href="https://www.google.com" rel="nofollow" class="py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 text-xs sm:text-sm font-bold transition-colors">
-                    Exit
-                </a>
-            </div>
-        </div>
-    </div>
-    <script>
-        (function() {
-            const isBot = /bot|crawler|spider|google|bing|yandex|duckduckgo|baidu/i.test(navigator.userAgent || '');
-            if (isBot) return;
-            try {
-                if (localStorage.getItem('hcomicx_age_verified') === '1') return;
-            } catch (e) {}
-            const gate = document.getElementById('ageGateModal');
-            const btn = document.getElementById('ageGateConfirmBtn');
-            if (!gate || !btn) return;
-            gate.classList.remove('hidden');
-            gate.classList.add('flex');
-            btn.addEventListener('click', function() {
-                try { localStorage.setItem('hcomicx_age_verified', '1'); } catch (e) {}
-                gate.classList.add('hidden');
-                gate.classList.remove('flex');
-            });
-            gate.addEventListener('click', function(e) {
-                if (e.target.closest('a[href]') || e.target.closest('#ageGateConfirmBtn')) return;
-                btn.click();
-            });
-        })();
-    </script>
-
     @if(config('juicyads.enabled') && config('juicyads.popunder'))
         {!! config('juicyads.popunder') !!}
     @endif
