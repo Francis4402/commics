@@ -7,7 +7,9 @@
 
     # Serve SEO endpoints through Laravel even if static files exist on disk
     RewriteRule ^robots\.txt$ index.php [L]
-    RewriteRule ^sitmap\.xml$ index.php [L]
+    # Serve a pre-generated static sitemap.xml if present (fast for Googlebot/GSC);
+    # otherwise fall through to Laravel's dynamic /sitemap.xml route.
+    RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^sitemap\.xml$ index.php [L]
     RewriteRule ^ads\.txt$ index.php [L]
 
