@@ -122,6 +122,7 @@
             <div class="flex flex-wrap gap-2">
                 @foreach($popularTags as $tag)
                     <a href="{{ route('comic.index', ['s' => $tag]) }}"
+                       rel="nofollow"
                        class="px-3 py-1.5 rounded-lg bg-[#121216] hover:bg-zinc-800 border border-zinc-800 hover:border-rose-700/60 text-[11px] sm:text-xs font-semibold text-zinc-300 hover:text-white transition-colors">
                         {{ $tag }}
                     </a>

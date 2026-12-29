@@ -34,12 +34,7 @@ class ComicController extends Controller
             'User-agent: *',
             'Allow: /',
             'Disallow: /proxy/',
-            'Disallow: /read',
             'Disallow: /*?*refresh=',
-            'Disallow: /*?*s=',
-            'Disallow: /*?*source=',
-            'Disallow: /*?*filter=',
-            'Disallow: /*?*category=',
             'Sitemap: ' . $sitemapUrl,
             '',
         ];
