@@ -13,6 +13,8 @@
     <title>{{ $readerTitle }}</title>
     <meta name="description" content="{{ $readerDescription }}">
     <meta name="robots" content="{{ $readerRobots }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="canonical" href="{{ $readerCanonical }}">
     <meta property="og:site_name" content="{{ $siteName }}">
     <meta property="og:type" content="article">

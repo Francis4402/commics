@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="hcGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#hcGrad)"/>
+  <!-- Open Comic Book Base -->
+  <path d="M16 14C13.79 14 12 15.79 12 18V46C12 48.21 13.79 50 16 50H48C50.21 50 52 48.21 52 46V43C52 41.9 51.1 41 50 41H19C17.34 41 16 39.66 16 38C16 36.34 17.34 35 19 35H50C51.1 35 52 34.1 52 33V18C52 15.79 50.21 14 48 14H16Z" fill="#ffffff" fill-opacity="0.22"/>
+  <path d="M18 16H47C48.66 16 50 17.34 50 19V38H19C16.79 38 15 39.79 15 42V19C15 17.34 16.34 16 18 16Z" fill="#ffffff"/>
+  <path d="M18 42H48V46H18C16.9 46 16 45.1 16 44C16 42.9 16.9 42 18 42Z" fill="#fecdd3"/>
+  <!-- Skull Emblem on Book Cover -->
+  <circle cx="32.5" cy="25.5" r="5.5" fill="#e11d48"/>
+  <rect x="29.5" y="29.5" width="6" height="3.2" rx="1" fill="#e11d48"/>
+  <circle cx="30.5" cy="25.2" r="1.3" fill="#ffffff"/>
+  <circle cx="34.5" cy="25.2" r="1.3" fill="#ffffff"/>
+</svg>

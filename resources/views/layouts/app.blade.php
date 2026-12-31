@@ -33,6 +33,8 @@
     <meta name="robots" content="{{ $seoRobots }}">
     <meta name="theme-color" content="#09090b">
     <meta name="rating" content="adult">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="canonical" href="{{ $seoCanonical }}">
     <link rel="alternate" type="application/rss+xml" title="{{ $siteName }} sitemap" href="{{ rtrim($siteBaseUrl, '/') }}/sitemap.xml">
     <meta property="og:locale" content="en_US">
