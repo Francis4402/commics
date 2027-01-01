@@ -29,7 +29,7 @@ class ComicController extends Controller
             $baseUrl = 'https://' . substr($baseUrl, 7);
         }
 
-        $sitemapUrl = $baseUrl . '/sitemap-comics.xml';
+        $sitemapUrl = $baseUrl . '/sitemap.xml';
         $lines = [
             'User-agent: *',
             'Allow: /',
@@ -104,6 +104,7 @@ class ComicController extends Controller
                 foreach ($items as $item) {
                     $sitemap->add(
                         \Spatie\Sitemap\Tags\Url::create($item['loc'])
+                            ->setLastModificationDate(now())
                             ->setChangeFrequency($item['changefreq'])
                             ->setPriority((float) $item['priority'])
                     );
@@ -141,8 +142,7 @@ class ComicController extends Controller
         }
 
         return response($xml, 200, [
-            'Content-Type' => 'application/xml; charset=UTF-8',
-            'Cache-Control' => 'public, max-age=1800',
+            'Content-Type' => 'text/xml; charset=UTF-8',
         ]);
     }
 

@@ -5,6 +5,7 @@ use App\Http\Controllers\LegalController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [ComicController::class, 'index'])->name('comic.index');
+Route::get('/sitemap.xml', [ComicController::class, 'sitemap'])->name('comic.sitemap');
 
 Route::withoutMiddleware([
     \Illuminate\Cookie\Middleware\EncryptCookies::class,
@@ -13,7 +14,6 @@ Route::withoutMiddleware([
     \Illuminate\View\Middleware\ShareErrorsFromSession::class,
     \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class,
 ])->group(function () {
-    Route::get('/sitemap-comics.xml', [ComicController::class, 'sitemap'])->name('comic.sitemap');
     Route::get('/robots.txt', [ComicController::class, 'robots'])->name('comic.robots');
     Route::get('/proxy/image', [ComicController::class, 'proxyImage'])->name('comic.proxy');
 });

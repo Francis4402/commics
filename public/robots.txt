@@ -1,6 +1,13 @@
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: Google-InspectionTool
+Allow: /
+Disallow: /proxy/
+Disallow: /*?*refresh=
+
 User-agent: *
 Allow: /
 Disallow: /proxy/
 Disallow: /*?*refresh=
 
-Sitemap: https://hcomix.cc/sitemap-comics.xml
+Sitemap: https://hcomix.cc/sitemap.xml
