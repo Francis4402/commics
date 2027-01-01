@@ -57,8 +57,8 @@ class GenerateSitemap extends Command
             $this->warn('Scrape warning: ' . $e->getMessage());
         }
 
-        $sitemap->writeToFile(public_path('sitemap.xml'));
-        $this->info('Generated public/sitemap.xml with ' . count($seen) . ' URLs.');
+        $sitemap->writeToFile(public_path('sitemap-comics.xml'));
+        $this->info('Generated public/sitemap-comics.xml with ' . count($seen) . ' URLs.');
 
         return self::SUCCESS;
     }

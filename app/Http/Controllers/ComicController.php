@@ -29,7 +29,7 @@ class ComicController extends Controller
             $baseUrl = 'https://' . substr($baseUrl, 7);
         }
 
-        $sitemapUrl = $baseUrl . '/sitemap.xml';
+        $sitemapUrl = $baseUrl . '/sitemap-comics.xml';
         $lines = [
             'User-agent: *',
             'Allow: /',
