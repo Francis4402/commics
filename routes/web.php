@@ -14,7 +14,6 @@ Route::withoutMiddleware([
     \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class,
 ])->group(function () {
     Route::get('/sitemap.xml', [ComicController::class, 'sitemap'])->name('comic.sitemap');
-    Route::get('/comics-sitemap.xml', [ComicController::class, 'sitemap'])->name('comic.sitemap.comics');
     Route::get('/robots.txt', [ComicController::class, 'robots'])->name('comic.robots');
     Route::get('/proxy/image', [ComicController::class, 'proxyImage'])->name('comic.proxy');
 });

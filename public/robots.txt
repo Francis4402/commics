@@ -3,5 +3,4 @@ Allow: /
 Disallow: /proxy/
 Disallow: /*?*refresh=
 
-Sitemap: https://hcomix.cc/comics-sitemap.xml
 Sitemap: https://hcomix.cc/sitemap.xml
